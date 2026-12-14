@@ -1,0 +1,152 @@
+<svg class="arch" viewBox="0 0 1200 760" role="img" aria-labelledby="arch-title arch-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="arch-title">OpenRental high-level architecture</title>
+  <desc id="arch-desc">Renter agents and listing providers (listing sites, property management systems and landlord portals) talk through the OpenRental Protocol. The protocol has a leasing service with four capabilities, seven official extensions plus provider extensions, a REST transport, and is built on UCP for discovery, negotiation, envelope, signatures, idempotency and webhooks.</desc>
+  <defs>
+    <marker id="arch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="arch-head"/>
+    </marker>
+  </defs>
+
+  <g class="arch-side">
+    <a href="/spec/2026-12-01/#agent" class="arch-a"><title>Agent</title>
+    <rect x="20" y="150" width="180" height="400" rx="18"/>
+    <text x="110" y="300" class="arch-h">Renter</text>
+    <text x="110" y="324" class="arch-h">Agents</text>
+    <text x="110" y="360" class="arch-s">AI assistants and</text>
+    <text x="110" y="378" class="arch-s">renter apps acting</text>
+    <text x="110" y="396" class="arch-s">for a renter</text>
+    </a>
+    <text x="110" y="578" class="arch-s">Agent profile with</text>
+    <text x="110" y="596" class="arch-s">supported capabilities</text>
+  </g>
+
+  <g class="arch-side">
+    <a href="/spec/2026-12-01/#provider" class="arch-a"><title>Provider</title>
+    <rect x="1000" y="150" width="180" height="400" rx="18"/>
+    <text x="1090" y="300" class="arch-h">Listing</text>
+    <text x="1090" y="324" class="arch-h">Providers</text>
+    <text x="1090" y="360" class="arch-s">Listing sites and</text>
+    <text x="1090" y="378" class="arch-s">landlord portals that</text>
+    <text x="1090" y="396" class="arch-s">host the listing</text>
+    </a>
+    <text x="1090" y="578" class="arch-s">Provider profile at</text>
+    <text x="1090" y="596" class="arch-s">/.well-known/ucp</text>
+  </g>
+
+  <line x1="208" y1="350" x2="242" y2="350" class="arch-link" marker-start="url(#arch-arrow)" marker-end="url(#arch-arrow)"/>
+  <line x1="958" y1="350" x2="992" y2="350" class="arch-link" marker-start="url(#arch-arrow)" marker-end="url(#arch-arrow)"/>
+
+  <rect x="250" y="20" width="700" height="640" rx="28" class="arch-frame"/>
+  <text x="600" y="54" class="arch-title">OpenRental Protocol</text>
+
+  <text x="270" y="92" class="arch-row">Services</text>
+  <text x="352" y="92" class="arch-note">Real estate verticals</text>
+  <rect x="262" y="102" width="676" height="62" rx="14" class="arch-band"/>
+  <a href="/spec/2026-12-01/" class="arch-a"><title>Leasing · dev.openrental.leasing</title>
+  <rect x="272" y="112" width="456" height="42" rx="12" class="arch-box"/>
+  <text x="500" y="138" class="arch-t">Leasing · dev.openrental.leasing</text>
+  </a>
+  <a href="/spec/2026-12-01/versioning/" class="arch-a"><title>Other real estate services</title>
+  <rect x="738" y="112" width="190" height="42" rx="12" class="arch-box arch-future"/>
+  <text x="833" y="138" class="arch-t">Other real estate services</text>
+  </a>
+
+  <text x="270" y="196" class="arch-row">Capabilities</text>
+  <text x="378" y="196" class="arch-note">What an Agent can do at a Provider</text>
+  <rect x="262" y="206" width="676" height="62" rx="14" class="arch-band"/>
+  <a href="/spec/2026-12-01/leasing/application-session/" class="arch-a"><title>App. Session</title>
+  <rect x="272" y="216" width="122" height="42" rx="21" class="arch-box"/>
+  <text x="333" y="242" class="arch-t">App. Session</text>
+  </a>
+  <a href="/spec/2026-12-01/leasing/application/" class="arch-a"><title>Application</title>
+  <rect x="402" y="216" width="122" height="42" rx="21" class="arch-box"/>
+  <text x="463" y="242" class="arch-t">Application</text>
+  </a>
+  <a href="/spec/2026-12-01/leasing/inquiry/" class="arch-a"><title>Inquiry</title>
+  <rect x="532" y="216" width="122" height="42" rx="21" class="arch-box"/>
+  <text x="593" y="242" class="arch-t">Inquiry</text>
+  </a>
+  <a href="/spec/2026-12-01/leasing/tour-request/" class="arch-a"><title>Tour Request</title>
+  <rect x="662" y="216" width="122" height="42" rx="21" class="arch-box"/>
+  <text x="723" y="242" class="arch-t">Tour Request</text>
+  </a>
+  <rect x="792" y="216" width="136" height="42" rx="21" class="arch-box arch-future"/>
+  <text x="860" y="242" class="arch-t">…</text>
+
+  <text x="270" y="300" class="arch-row">Extensions</text>
+  <text x="366" y="300" class="arch-note">Official and provider field groups, negotiated per Provider</text>
+  <rect x="262" y="310" width="676" height="112" rx="14" class="arch-band"/>
+  <a href="/spec/2026-12-01/leasing/extensions/move/" class="arch-a"><title>Move</title>
+  <rect x="272" y="320" width="157" height="42" rx="21" class="arch-box"/>
+  <text x="350" y="346" class="arch-t">Move</text>
+  </a>
+  <a href="/spec/2026-12-01/leasing/extensions/household/" class="arch-a"><title>Household</title>
+  <rect x="438" y="320" width="157" height="42" rx="21" class="arch-box"/>
+  <text x="516" y="346" class="arch-t">Household</text>
+  </a>
+  <a href="/spec/2026-12-01/leasing/extensions/financials/" class="arch-a"><title>Financials</title>
+  <rect x="604" y="320" width="157" height="42" rx="21" class="arch-box"/>
+  <text x="682" y="346" class="arch-t">Financials</text>
+  </a>
+  <a href="/spec/2026-12-01/leasing/extensions/employment/" class="arch-a"><title>Employment</title>
+  <rect x="770" y="320" width="158" height="42" rx="21" class="arch-box"/>
+  <text x="849" y="346" class="arch-t">Employment</text>
+  </a>
+  <a href="/spec/2026-12-01/leasing/extensions/rental-history/" class="arch-a"><title>Rental History</title>
+  <rect x="272" y="370" width="157" height="42" rx="21" class="arch-box"/>
+  <text x="350" y="396" class="arch-t">Rental History</text>
+  </a>
+  <a href="/spec/2026-12-01/leasing/extensions/vehicles/" class="arch-a"><title>Vehicles</title>
+  <rect x="438" y="370" width="157" height="42" rx="21" class="arch-box"/>
+  <text x="516" y="396" class="arch-t">Vehicles</text>
+  </a>
+  <a href="/spec/2026-12-01/leasing/extensions/conversation/" class="arch-a"><title>Conversation</title>
+  <rect x="604" y="370" width="157" height="42" rx="21" class="arch-box"/>
+  <text x="682" y="396" class="arch-t">Conversation</text>
+  </a>
+  <a href="/spec/2026-12-01/provider-extensions/" class="arch-a"><title>Provider extensions</title>
+  <rect x="770" y="370" width="158" height="42" rx="21" class="arch-box arch-future"/>
+  <text x="849" y="396" class="arch-t">Provider extensions</text>
+  </a>
+
+  <text x="270" y="454" class="arch-row">Transports</text>
+  <text x="364" y="454" class="arch-note">How Agents and Providers exchange messages</text>
+  <rect x="262" y="464" width="676" height="62" rx="14" class="arch-band"/>
+  <a href="/spec/2026-12-01/rest/" class="arch-a"><title>REST</title>
+  <rect x="272" y="474" width="157" height="42" rx="12" class="arch-box"/>
+  <text x="350" y="500" class="arch-t">REST</text>
+  </a>
+  <a href="/spec/2026-12-01/#transports" class="arch-a"><title>MCP</title>
+  <rect x="438" y="474" width="157" height="42" rx="12" class="arch-box arch-future"/>
+  <text x="516" y="500" class="arch-t">MCP</text>
+  </a>
+  <a href="/spec/2026-12-01/#transports" class="arch-a"><title>A2A</title>
+  <rect x="604" y="474" width="157" height="42" rx="12" class="arch-box arch-future"/>
+  <text x="682" y="500" class="arch-t">A2A</text>
+  </a>
+  <a href="/spec/2026-12-01/#transports" class="arch-a"><title>Embedded</title>
+  <rect x="770" y="474" width="158" height="42" rx="12" class="arch-box arch-future"/>
+  <text x="849" y="500" class="arch-t">Embedded</text>
+  </a>
+
+  <text x="270" y="558" class="arch-row">Foundation</text>
+  <text x="368" y="558" class="arch-note">Universal Commerce Protocol (UCP) 2026-08-25</text>
+  <a href="https://ucp.dev/2026-08-25/specification/overview/" class="arch-a" target="_blank" rel="noopener"><title>Universal Commerce Protocol</title>
+  <rect x="262" y="568" width="676" height="76" rx="14" class="arch-band arch-ucp"/>
+  <text x="600" y="600" class="arch-t">Discovery · Negotiation · Envelope · Messages</text>
+  <text x="600" y="624" class="arch-t">Signatures · Idempotency · Webhooks · Shared types</text>
+  </a>
+
+  <path d="M110,612 L110,700 L1090,700 L1090,612" class="arch-link" fill="none" marker-start="url(#arch-arrow)" marker-end="url(#arch-arrow)"/>
+  <a href="/spec/2026-12-01/#discovery" class="arch-a"><title>Discovery</title>
+  <rect x="440" y="688" width="320" height="24" class="arch-mask"/>
+  <text x="600" y="705" class="arch-t">Discovery and capability negotiation</text>
+  </a>
+
+  <g class="arch-legend">
+    <line x1="430" y1="741" x2="470" y2="741" class="arch-link"/>
+    <text x="480" y="746" class="arch-s arch-left">Defined in 2026-12-01</text>
+    <line x1="650" y1="741" x2="690" y2="741" class="arch-link arch-dash"/>
+    <text x="700" y="746" class="arch-s arch-left">Room to extend</text>
+  </g>
+</svg>

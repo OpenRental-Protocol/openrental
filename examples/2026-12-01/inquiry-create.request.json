@@ -1,0 +1,36 @@
+{
+  "title": "Create an inquiry",
+  "request": "POST https://api.example.com/openrental/inquiries",
+  "spec": {
+    "schema": "inquiry",
+    "direction": "request",
+    "op": "create"
+  },
+  "body": {
+    "listing": {
+      "url": "https://www.example.com/listings/4127-elm-st-unit-4b"
+    },
+    "renter": {
+      "first_name": "Maya",
+      "last_name": "Chen",
+      "email": "maya.chen@example.com",
+      "phone_number": "+14155550123"
+    },
+    "message": "Is the unit still available, and are cats allowed?",
+    "consent": {
+      "granted_at": "2026-11-16T19:58:02Z",
+      "statement": "Send my inquiry to this listing.",
+      "contact": {
+        "email": true,
+        "sms": false,
+        "calls": false
+      }
+    },
+    "client_reference": {
+      "id": "acme-inq-20261116-0043"
+    },
+    "move": {
+      "move_in_date": "2027-01-15"
+    }
+  }
+}

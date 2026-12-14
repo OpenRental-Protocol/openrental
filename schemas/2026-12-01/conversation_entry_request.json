@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openrental.dev/schemas/2026-12-01/conversation_entry_request.json",
+  "title": "Conversation Entry Request",
+  "description": "Body of POST /{inquiries|tour-requests|applications}/{id}/conversation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "content"
+  ],
+  "properties": {
+    "content": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    }
+  }
+}

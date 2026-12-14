@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openrental.dev/schemas/2026-12-01/conversation.json",
+  "name": "dev.openrental.leasing.conversation",
+  "version": "2026-12-01",
+  "title": "Conversation",
+  "description": "Replies between landlord and renter.",
+  "requires": {
+    "protocol": {
+      "min": "2026-08-25"
+    },
+    "capabilities": {
+      "dev.openrental.leasing.inquiry": {
+        "min": "2026-12-01"
+      },
+      "dev.openrental.leasing.tour_request": {
+        "min": "2026-12-01"
+      },
+      "dev.openrental.leasing.application": {
+        "min": "2026-12-01"
+      }
+    }
+  },
+  "$defs": {
+    "dev.openrental.leasing.inquiry": {
+      "allOf": [
+        {
+          "$ref": "https://openrental.dev/schemas/2026-12-01/inquiry.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "conversation": {
+              "$ref": "https://openrental.dev/schemas/2026-12-01/conversation.json#/$defs/conversation",
+              "ucp_request": "omit"
+            }
+          }
+        }
+      ]
+    },
+    "dev.openrental.leasing.tour_request": {
+      "allOf": [
+        {
+          "$ref": "https://openrental.dev/schemas/2026-12-01/tour_request.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "conversation": {
+              "$ref": "https://openrental.dev/schemas/2026-12-01/conversation.json#/$defs/conversation",
+              "ucp_request": "omit"
+            }
+          }
+        }
+      ]
+    },
+    "dev.openrental.leasing.application": {
+      "allOf": [
+        {
+          "$ref": "https://openrental.dev/schemas/2026-12-01/application.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "conversation": {
+              "$ref": "https://openrental.dev/schemas/2026-12-01/conversation.json#/$defs/conversation",
+              "ucp_request": "omit"
+            }
+          }
+        }
+      ]
+    },
+    "conversation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "https://openrental.dev/schemas/2026-12-01/conversation.json#/$defs/entry"
+          }
+        }
+      },
+      "required": [
+        "entries"
+      ]
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "from": {
+          "enum": [
+            "renter",
+            "landlord"
+          ]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "from",
+        "content",
+        "created_at"
+      ]
+    }
+  }
+}

@@ -1,0 +1,163 @@
+[
+  {
+    "title": "Home",
+    "page": "site/home.md"
+  },
+  {
+    "group": "Specification",
+    "items": [
+      {
+        "title": "Getting Started",
+        "page": "spec/2026-12-01/getting-started.md"
+      },
+      {
+        "title": "Overview",
+        "page": "spec/2026-12-01/index.md"
+      },
+      {
+        "title": "REST Binding",
+        "page": "spec/2026-12-01/rest.md"
+      },
+      {
+        "title": "Glossary",
+        "page": "spec/2026-12-01/glossary.md"
+      }
+    ]
+  },
+  {
+    "group": "Leasing",
+    "items": [
+      {
+        "title": "Application Session",
+        "items": [
+          {
+            "title": "Overview",
+            "page": "spec/2026-12-01/leasing/application-session/index.md"
+          },
+          {
+            "title": "REST",
+            "page": "spec/2026-12-01/leasing/application-session/rest.md"
+          }
+        ]
+      },
+      {
+        "title": "Application",
+        "items": [
+          {
+            "title": "Overview",
+            "page": "spec/2026-12-01/leasing/application/index.md"
+          },
+          {
+            "title": "REST",
+            "page": "spec/2026-12-01/leasing/application/rest.md"
+          }
+        ]
+      },
+      {
+        "title": "Inquiry",
+        "items": [
+          {
+            "title": "Overview",
+            "page": "spec/2026-12-01/leasing/inquiry/index.md"
+          },
+          {
+            "title": "REST",
+            "page": "spec/2026-12-01/leasing/inquiry/rest.md"
+          }
+        ]
+      },
+      {
+        "title": "Tour Request",
+        "items": [
+          {
+            "title": "Overview",
+            "page": "spec/2026-12-01/leasing/tour-request/index.md"
+          },
+          {
+            "title": "REST",
+            "page": "spec/2026-12-01/leasing/tour-request/rest.md"
+          }
+        ]
+      },
+      {
+        "title": "Extensions",
+        "items": [
+          {
+            "title": "Move",
+            "page": "spec/2026-12-01/leasing/extensions/move.md"
+          },
+          {
+            "title": "Household",
+            "page": "spec/2026-12-01/leasing/extensions/household.md"
+          },
+          {
+            "title": "Financials",
+            "page": "spec/2026-12-01/leasing/extensions/financials.md"
+          },
+          {
+            "title": "Employment",
+            "page": "spec/2026-12-01/leasing/extensions/employment.md"
+          },
+          {
+            "title": "Rental History",
+            "page": "spec/2026-12-01/leasing/extensions/rental-history.md"
+          },
+          {
+            "title": "Vehicles",
+            "page": "spec/2026-12-01/leasing/extensions/vehicles.md"
+          },
+          {
+            "title": "Conversation",
+            "page": "spec/2026-12-01/leasing/extensions/conversation.md"
+          },
+          {
+            "title": "Tour Booking",
+            "page": "spec/2026-12-01/leasing/extensions/tour-booking.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Reference",
+    "items": [
+      {
+        "title": "Provider Extensions",
+        "page": "spec/2026-12-01/provider-extensions.md"
+      },
+      {
+        "title": "Signatures and Security",
+        "page": "spec/2026-12-01/signatures.md"
+      },
+      {
+        "title": "Messages, Errors and Entities",
+        "page": "spec/2026-12-01/reference.md"
+      },
+      {
+        "title": "Versioning",
+        "page": "spec/2026-12-01/versioning.md"
+      },
+      {
+        "title": "Changelog",
+        "page": "changelog/2026-12-01.md"
+      },
+      {
+        "title": "Schemas",
+        "href": "schemas/2026-12-01/"
+      },
+      {
+        "title": "OpenAPI",
+        "href": "services/2026-12-01/leasing/rest.openapi.json"
+      }
+    ]
+  },
+  {
+    "group": "Explore",
+    "items": [
+      {
+        "title": "Interactive Demo",
+        "href": "demo/"
+      }
+    ]
+  }
+]

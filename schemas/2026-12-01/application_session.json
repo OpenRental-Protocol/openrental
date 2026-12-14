@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openrental.dev/schemas/2026-12-01/application_session.json",
+  "name": "dev.openrental.leasing.application_session",
+  "version": "2026-12-01",
+  "title": "Application Session",
+  "description": "A draft rental application the agent fills in and completes (UCP checkout pattern).",
+  "requires": {
+    "protocol": {
+      "min": "2026-08-25"
+    }
+  },
+  "type": "object",
+  "required": [
+    "ucp",
+    "id",
+    "status",
+    "listing",
+    "consent",
+    "links",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "ucp": {
+      "$ref": "https://ucp.dev/2026-08-25/schemas/ucp.json#/$defs/base",
+      "ucp_request": "omit"
+    },
+    "id": {
+      "type": "string",
+      "ucp_request": "omit"
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "$ref": "https://ucp.dev/2026-08-25/schemas/common/types/message.json"
+      },
+      "ucp_request": "omit"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "https://ucp.dev/2026-08-25/schemas/common/types/link.json"
+      },
+      "description": "Must include `terms_of_service` and `privacy_policy`.",
+      "ucp_request": "omit"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "ucp_request": "omit"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "ucp_request": "omit"
+    },
+    "listing": {
+      "$ref": "https://openrental.dev/schemas/2026-12-01/common.json#/$defs/listing",
+      "ucp_request": {
+        "create": "required",
+        "update": "omit"
+      },
+      "description": "The listing the renter applies for. Create only: on update it is ignored."
+    },
+    "renter": {
+      "$ref": "https://openrental.dev/schemas/2026-12-01/common.json#/$defs/renter",
+      "ucp_request": {
+        "create": "optional",
+        "update": "optional"
+      }
+    },
+    "consent": {
+      "$ref": "https://openrental.dev/schemas/2026-12-01/common.json#/$defs/consent",
+      "ucp_request": {
+        "create": "required",
+        "update": "required"
+      }
+    },
+    "client_reference": {
+      "$ref": "https://openrental.dev/schemas/2026-12-01/common.json#/$defs/client_reference",
+      "ucp_request": {
+        "create": "optional",
+        "update": "optional"
+      }
+    },
+    "context": {
+      "$ref": "https://ucp.dev/2026-08-25/schemas/common/types/context.json",
+      "ucp_request": {
+        "create": "optional",
+        "update": "optional"
+      }
+    },
+    "signals": {
+      "$ref": "https://ucp.dev/2026-08-25/schemas/common/types/signals.json",
+      "ucp_request": {
+        "create": "optional",
+        "update": "optional"
+      }
+    },
+    "status": {
+      "enum": [
+        "incomplete",
+        "requires_escalation",
+        "ready_for_complete",
+        "complete_in_progress",
+        "completed",
+        "canceled"
+      ],
+      "ucp_request": "omit"
+    },
+    "message": {
+      "$ref": "https://openrental.dev/schemas/2026-12-01/common.json#/$defs/message_text",
+      "ucp_request": {
+        "create": "optional",
+        "update": "optional"
+      }
+    },
+    "tour_request_id": {
+      "type": "string",
+      "description": "A tour request this agent made at this provider for the same listing; the provider prefills the session from it at create. Create only.",
+      "ucp_request": {
+        "create": "optional",
+        "update": "omit"
+      }
+    },
+    "policies": {
+      "type": "array",
+      "items": {
+        "$ref": "https://ucp.dev/2026-08-25/schemas/common/types/policy.json"
+      },
+      "ucp_request": "omit"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the session expires. Default 6 hours after the last update. On requires_escalation, when continue_url stops working.",
+      "ucp_request": "omit"
+    },
+    "continue_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Provider page where the renter finishes the application. Present only when status is requires_escalation.",
+      "ucp_request": "omit"
+    },
+    "application": {
+      "$ref": "https://openrental.dev/schemas/2026-12-01/common.json#/$defs/application_confirmation",
+      "ucp_request": "omit"
+    }
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/openrental/2026-12-01/renter_profile.json",
+  "name": "com.example.leasing.renter_profile",
+  "version": "2026-12-01",
+  "title": "Example Rentals renter profile (example)",
+  "description": "Example provider extension from a fictional Provider, Example Rentals: tour availability, which is not part of the OpenRental core.",
+  "requires": {
+    "protocol": {
+      "min": "2026-08-25"
+    },
+    "capabilities": {
+      "dev.openrental.leasing.application_session": {
+        "min": "2026-12-01"
+      },
+      "dev.openrental.leasing.tour_request": {
+        "min": "2026-12-01"
+      },
+      "dev.openrental.leasing.inquiry": {
+        "min": "2026-12-01"
+      }
+    }
+  },
+  "$defs": {
+    "dev.openrental.leasing.application_session": {
+      "allOf": [
+        {
+          "$ref": "https://openrental.dev/schemas/2026-12-01/application_session.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "example_renter_profile": {
+              "$ref": "#/$defs/example_renter_profile",
+              "ucp_request": {
+                "create": "optional",
+                "update": "optional"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "dev.openrental.leasing.tour_request": {
+      "allOf": [
+        {
+          "$ref": "https://openrental.dev/schemas/2026-12-01/tour_request.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "example_renter_profile": {
+              "$ref": "#/$defs/example_renter_profile",
+              "ucp_request": {
+                "create": "optional",
+                "update": "optional"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "dev.openrental.leasing.inquiry": {
+      "allOf": [
+        {
+          "$ref": "https://openrental.dev/schemas/2026-12-01/inquiry.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "example_renter_profile": {
+              "$ref": "#/$defs/example_renter_profile",
+              "ucp_request": {
+                "create": "optional",
+                "update": "optional"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "example_renter_profile": {
+      "type": "object",
+      "description": "Tour availability the Renter shares with this Provider, which only this Provider collects.",
+      "properties": {
+        "tour_availability": {
+          "$ref": "#/$defs/tour_availability"
+        }
+      }
+    },
+    "tour_availability": {
+      "type": "object",
+      "properties": {
+        "timezone": {
+          "type": "string",
+          "description": "IANA time zone; default the listing's."
+        },
+        "weekly": {
+          "type": "array",
+          "maxItems": 14,
+          "items": {
+            "$ref": "#/$defs/weekly_slot"
+          }
+        },
+        "dates": {
+          "type": "array",
+          "maxItems": 30,
+          "items": {
+            "$ref": "#/$defs/date_slot"
+          }
+        },
+        "earliest_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "stated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "weekly_slot": {
+      "type": "object",
+      "properties": {
+        "part": {
+          "enum": [
+            "morning",
+            "afternoon",
+            "evening",
+            "any"
+          ],
+          "description": "morning 08-12, afternoon 12-17, evening 17-21."
+        },
+        "from": {
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "days": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ]
+          }
+        }
+      },
+      "required": [
+        "days"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "part"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "from"
+                ]
+              },
+              {
+                "required": [
+                  "to"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "from",
+            "to"
+          ],
+          "not": {
+            "required": [
+              "part"
+            ]
+          }
+        }
+      ]
+    },
+    "date_slot": {
+      "type": "object",
+      "properties": {
+        "part": {
+          "enum": [
+            "morning",
+            "afternoon",
+            "evening",
+            "any"
+          ],
+          "description": "morning 08-12, afternoon 12-17, evening 17-21."
+        },
+        "from": {
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "date"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "part"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "from"
+                ]
+              },
+              {
+                "required": [
+                  "to"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "from",
+            "to"
+          ],
+          "not": {
+            "required": [
+              "part"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

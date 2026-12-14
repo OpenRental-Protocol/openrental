@@ -1,0 +1,63 @@
+{
+  "title": "Create a tour request (with a provider extension)",
+  "request": "POST https://api.example.com/openrental/tour-requests",
+  "spec": {
+    "schema": "tour_request",
+    "direction": "request",
+    "op": "create"
+  },
+  "body": {
+    "listing": {
+      "url": "https://www.example.com/listings/4127-elm-st-unit-4b"
+    },
+    "renter": {
+      "first_name": "Maya",
+      "last_name": "Chen",
+      "email": "maya.chen@example.com",
+      "phone_number": "+14155550123"
+    },
+    "consent": {
+      "granted_at": "2026-11-16T19:58:02Z",
+      "statement": "Share my rental profile with this listing so I can apply.",
+      "contact": {
+        "email": true,
+        "sms": true,
+        "calls": false
+      }
+    },
+    "client_reference": {
+      "id": "acme-inq-20261116-0044"
+    },
+    "move": {
+      "move_in_date": "2027-01-15"
+    },
+    "example_renter_profile": {
+      "tour_availability": {
+        "timezone": "America/Los_Angeles",
+        "weekly": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "part": "evening"
+          },
+          {
+            "days": [
+              "sat",
+              "sun"
+            ],
+            "from": "10:00",
+            "to": "16:00"
+          }
+        ],
+        "earliest_date": "2026-11-18",
+        "notes": "Weekday evenings after work, weekends anytime",
+        "stated_at": "2026-11-16T19:57:40Z"
+      }
+    }
+  }
+}

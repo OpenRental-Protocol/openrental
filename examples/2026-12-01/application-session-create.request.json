@@ -1,0 +1,127 @@
+{
+  "title": "Create a session with the official extensions",
+  "request": "POST https://api.example.com/openrental/application-sessions",
+  "spec": {
+    "schema": "application_session",
+    "direction": "request",
+    "op": "create"
+  },
+  "body": {
+    "listing": {
+      "url": "https://www.example.com/listings/4127-elm-st-unit-4b"
+    },
+    "renter": {
+      "first_name": "Maya",
+      "last_name": "Chen",
+      "email": "maya.chen@example.com"
+    },
+    "message": "Hi, I'm relocating for work and would love to tour the unit this week.",
+    "consent": {
+      "granted_at": "2026-11-16T19:58:02Z",
+      "statement": "Share my rental profile with this listing so I can apply.",
+      "contact": {
+        "email": true,
+        "sms": true,
+        "calls": false
+      }
+    },
+    "client_reference": {
+      "id": "acme-inq-20261116-0042"
+    },
+    "move": {
+      "move_in_date": "2027-01-15"
+    },
+    "occupants": [
+      {
+        "id": "occ_1",
+        "role": "primary",
+        "age_group": "adult"
+      }
+    ],
+    "occupant_count": 1,
+    "pets": [
+      {
+        "type": "cat",
+        "count": 1
+      }
+    ],
+    "financials": {
+      "income": {
+        "amount": 9600000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "other_income": [
+        {
+          "source": "part_time_job",
+          "amount": 600000,
+          "currency": "USD",
+          "period": "year"
+        }
+      ],
+      "credit_score_range": {
+        "band": "good"
+      }
+    },
+    "employment": {
+      "status": "employed",
+      "employer": "Example Co",
+      "job_title": "Software Engineer",
+      "start_date": "2024-03-01"
+    },
+    "rental_history": {
+      "residences": [
+        {
+          "address": {
+            "street_address": "2201 E 6th St",
+            "address_locality": "Austin",
+            "address_region": "TX",
+            "postal_code": "78702",
+            "address_country": "US"
+          },
+          "move_in_date": "2023-06-01",
+          "monthly_rent": 210000,
+          "currency": "USD",
+          "landlord_contact_allowed": true,
+          "reason_for_leaving": "Relocating for work"
+        }
+      ]
+    },
+    "vehicles": [
+      {
+        "type": "car",
+        "make": "Toyota",
+        "model": "Corolla",
+        "year": 2019
+      }
+    ],
+    "example_renter_profile": {
+      "tour_availability": {
+        "timezone": "America/Los_Angeles",
+        "weekly": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "part": "evening"
+          },
+          {
+            "days": [
+              "sat",
+              "sun"
+            ],
+            "from": "10:00",
+            "to": "16:00"
+          }
+        ],
+        "earliest_date": "2026-11-18",
+        "notes": "Weekday evenings after work, weekends anytime",
+        "stated_at": "2026-11-16T19:57:40Z"
+      }
+    }
+  }
+}

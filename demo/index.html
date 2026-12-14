@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenRental Protocol Demo</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>OpenRental Protocol</h1>
+      <p class="sub">An agent (Acme, acting for renter Maya Chen) sends inquiries, tour requests and rental applications to a provider that hosts the listing, then follows them to a decision. Built as a vendor service on UCP, the Universal Commerce Protocol.</p>
+    </div>
+    <span class="ns"><a href="../spec/2026-12-01/" style="color:inherit">Spec</a> · <a href="../schemas/2026-12-01/" style="color:inherit">Schemas</a> · <a href="https://github.com/OpenRental-Protocol/openrental" style="color:inherit">GitHub</a> · dev.openrental.leasing · 2026-12-01 · Working Draft</span>
+  </header>
+
+  <nav class="tabs" aria-label="Sections">
+    <a href="#flow" data-view="flow">Flow</a>
+    <a href="#cases" data-view="cases">All cases</a>
+    <a href="#endpoints" data-view="endpoints">Endpoints</a>
+    <a href="#contract" data-view="contract">Fields</a>
+    <a href="#extensions" data-view="extensions">Extending it</a>
+    <a href="#reference" data-view="reference">Statuses and errors</a>
+    <a href="#questions" data-view="questions">Questions</a>
+  </nav>
+
+  <section data-v="flow">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="controls">
+        <div class="field"><label for="sel-case">Case</label><select id="sel-case"></select></div>
+        <div class="field"><label for="sel-provider">Provider (hosts the listing)</label><select id="sel-provider"></select></div>
+        <p id="lock-note" style="margin:0;color:var(--muted);font-size:13px;max-width:52ch"></p>
+      </div>
+      <div class="casehead" id="casehead"></div>
+      <div class="seq" aria-label="Who talks to whom in this step">
+        <div class="lanes">
+          <div class="lane"><b>Renter</b><span>Maya Chen</span></div>
+          <div class="lane"><b id="lane-client">Agent</b><span>applies for the renter</span></div>
+          <div class="lane"><b id="lane-server">Provider</b><span>hosts the listing</span></div>
+          <div class="lane"><b>Landlord</b><span>reviews</span></div>
+        </div>
+        <div class="track" id="track"></div>
+      </div>
+      <div class="flow">
+        <div>
+          <ol class="steps" id="steps"></ol>
+          <div class="stepnav">
+            <button class="btn" id="prev" type="button">Back</button>
+            <button class="btn primary" id="next" type="button">Next step</button>
+          </div>
+        </div>
+        <div class="detail">
+          <div class="statusrow" id="statusrow"></div>
+          <h2 id="d-title"></h2>
+          <p class="explain" id="d-explain"></p>
+          <div class="behind"><h3 id="d-behind-h"></h3><ul id="d-behind-list"></ul></div>
+          <div class="panes">
+            <div class="pane"><header><span id="req-h">Request</span><button type="button" data-copy="req">Copy</button></header><div id="d-req"></div></div>
+            <div class="pane"><header><span id="res-h">Response</span><button type="button" data-copy="res">Copy</button></header><div id="d-res"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-v="cases" hidden>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <p class="prose" style="margin:0">Every case the demo covers, with what the provider answers and what the agent should do next. Select a row to step through it.</p>
+      <div class="counts" id="counts"></div>
+      <div class="tablewrap"><table class="wide"><thead><tr><th>Case</th><th>Situation</th><th>Provider</th><th>Outcome</th><th>Agent's next move</th></tr></thead><tbody id="cases-body"></tbody></table></div>
+    </div>
+  </section>
+
+  <section data-v="contract" hidden>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="prose">
+        <p>Every provider uses the same contract. The core fields are on every resource. Each extension adds its fields only when both the provider and the agent declare it, so a provider that does not want financial details leaves <code>financials</code> out of its declaration.</p>
+        <p>A field lives in the core, an official extension or a provider extension, by this rule. The core carries what Site A, Site B and Site C leads all share, plus <code>move.move_in_date</code> on every resource. Application sessions add what most US rental applications ask for: household, financials, employment, rental history and vehicles. A field that only one provider collects goes in that provider's extension. The last two groups are examples: one from Site A, one from Example Rentals.</p>
+        <p>Every field below is something at least one of these lead intakes sends, or something US rental applications routinely ask for. Site A, Site B and Site C stand for typical listing-site lead intakes; their field names are illustrative.</p>
+      </div>
+      <div class="filters" id="filters" aria-label="Highlight what a source sends today"><span style="margin-right:4px;color:var(--muted);font-size:13px">Highlight what each source sends today:</span></div>
+      <div class="tablewrap"><table class="wide"><thead><tr><th>Field</th><th>Type</th><th>Need</th><th>Meaning</th><th>Site A leads API</th><th>Site B leads</th><th>Site C lead email</th></tr></thead><tbody id="ctable"></tbody></table></div>
+      <h2 class="sec">Credit score bands</h2>
+      <p class="prose" style="margin:0">FICO's five bands, with the cutoffs FICO and Experian publish. <code>credit_score_range.band</code> is one of these; when it is set, <code>min</code> and <code>max</code> must be its limits.</p>
+      <div class="tablewrap"><table class="mid"><thead><tr><th>band</th><th>Range</th><th>Name</th></tr></thead><tbody id="bands-body"></tbody></table></div>
+    </div>
+  </section>
+
+  <section data-v="extensions" hidden>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="prose">
+        <p>OpenRental uses UCP's extension mechanism as it is. An extension is a capability of its own with <code>extends</code>, a schema that composes the parent with <code>allOf</code> and adds plain top-level fields, and it is active only when both sides declare it. OpenRental adds one rule UCP lacks: a provider extension adds exactly one field, named <code>&lt;provider&gt;_&lt;name&gt;</code>, so two providers can never collide.</p>
+        <p>Below, Site A adds the lead details only its own leads carry. Pets, income and credit score range are official on application sessions, but only Site A sends them with inquiries and tour requests, so there they ride in its extension too, along with search preferences.</p>
+      </div>
+      <div class="cards">
+        <div class="card"><span class="chip acc">Core capabilities</span><h3>4 resources</h3><p><code>application_session</code>, <code>application</code>, <code>inquiry</code>, <code>tour_request</code>. A provider declares the ones it supports.</p></div>
+        <div class="card"><span class="chip acc">Official extensions</span><h3>dev.openrental.leasing.*</h3><p><code>move</code> on sessions, tours and inquiries; <code>household</code>, <code>financials</code>, <code>employment</code>, <code>rental_history</code>, <code>vehicles</code> on application sessions; <code>conversation</code>; <code>tour_booking</code> on tour requests. Governed by the spec.</p></div>
+        <div class="card"><span class="chip acc">Provider extensions</span><h3>example.site-a.*, com.example.*</h3><p>Any provider, no approval. Schema on its own domain. Fields only one provider collects live here; when more providers collect them, they can be promoted to official in a later version.</p></div>
+      </div>
+      <h2 class="sec">Worked example: example.site-a.leasing.lead</h2>
+      <ol class="rules" style="list-style:decimal">
+        <li><b>Site A publishes the schema</b> on its own domain. One <code>$defs</code> entry per parent, each an <code>allOf</code> that adds <code>site_a_lead</code>.</li>
+        <li><b>Site A declares it</b> in <code>/.well-known/ucp</code>, extending application sessions, tour requests and inquiries.</li>
+        <li><b>Acme opts in</b> by listing the same name in its agent profile.</li>
+        <li><b>Negotiation activates it</b> and Site A echoes it in <code>ucp.capabilities</code> on every response.</li>
+        <li><b>Acme sends the field</b>: on an inquiry it carries the move-in timeframe, lease length, smoker, search preferences, pets, income and credit range; on a session, only what the official extensions don't cover. Site A echoes it, with a response-only <code>application_fee</code> on sessions.</li>
+        <li><b>If Acme had not opted in</b>, Site A would warn with <code>more_information_required</code> before complete, answer complete with <code>requires_escalation</code>, and Maya would answer on Site A. See the case "Agent didn't opt into Site A's extension".</li>
+      </ol>
+      <div class="pane"><header><span>1 · Schema · https://site-a.example/openrental/2026-12-01/lead.json</span><button type="button" data-xcopy="x-schema">Copy</button></header><div id="x-schema"></div></div>
+      <div class="two">
+        <div class="pane"><header><span>2 · Site A's /.well-known/ucp (excerpt)</span></header><div id="x-provider"></div></div>
+        <div class="pane"><header><span>3 · Acme's agent profile (excerpt)</span></header><div id="x-agent"></div></div>
+      </div>
+      <div class="two">
+        <div class="pane"><header><span>5 · Request body · POST /inquiries</span></header><div id="x-body"></div></div>
+        <div class="pane"><header><span>4–5 · Response · POST /application-sessions · active set and echoed field</span></header><div id="x-res"></div></div>
+      </div>
+      <h2 class="sec">Second example: com.example.leasing.renter_profile</h2>
+      <div class="prose">
+        <p>Example Rentals, the demo's fictional provider, declares <code>com.example.leasing.renter_profile</code>, which adds <code>example_renter_profile</code> to sessions, tour requests and inquiries. It carries the one thing only Example Rentals asks for: <code>tour_availability</code>, when the renter is free to tour, as a weekly pattern that doesn't go stale. The landlord proposes a showing inside it, and an application started from a tour copies it over.</p>
+      </div>
+      <div class="two">
+        <div class="pane"><header><span>Schema (excerpt) · https://example.com/openrental/2026-12-01/renter_profile.json</span><button type="button" data-xcopy="x-example-schema">Copy</button></header><div id="x-example-schema"></div></div>
+        <div class="pane"><header><span>Example Rentals' /.well-known/ucp (excerpt)</span></header><div id="x-example-provider"></div></div>
+      </div>
+      <div>
+        <h2 class="sec" style="margin-bottom:8px">Rules every provider follows</h2>
+        <ul class="rules">
+          <li>Extension names use the owner's reversed domain; <code>dev.openrental.*</code> is reserved for the spec. The schema URL's host must match the name.</li>
+          <li>A provider extension adds exactly one top-level field, <code>&lt;second-level domain&gt;_&lt;name&gt;</code>. No extension may define <code>ucp</code> or a core field.</li>
+          <li>Fields of an inactive or unknown extension are dropped, never stored, and answered with an <code>info</code> message <code>field_ignored</code>.</li>
+          <li>Objects that hold personal data (<code>renter</code>, <code>consent</code>, <code>occupants</code>, <code>financials</code>, <code>employment</code>, <code>rental_history</code>, <code>move</code>, <code>tour_booking</code>) are closed: an unknown field inside one is <code>400 invalid_request</code>. SSN, date of birth, documents and bank data are never accepted.</li>
+          <li>Value lists such as pet types, employment status, income sources and vehicle types are open: providers tolerate values they don't know.</li>
+          <li>A provider can't force an extension on an agent. When it needs that data anyway, it warns before complete and hands the renter off with <code>continue_url</code> after complete.</li>
+          <li>An extension is active on every active capability it extends, as in UCP.</li>
+          <li>Extensions version independently; negotiation matches versions exactly.</li>
+        </ul>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <h2 class="sec">Existing lead intakes map onto OpenRental</h2>
+        <div class="adapters">
+          <div class="ad"><b>Site A</b><span>leads API (form post)</span><span>35 form fields</span></div>
+          <div class="ad"><b>Site B</b><span>JSON lead post</span><span>11 fields</span></div>
+          <div class="ad"><b>Site C</b><span>lead email</span><span>6 parsed fields</span></div>
+          <div class="ad"><b>Any OpenRental agent</b><span>/openrental/…</span><span>the contract itself</span></div>
+        </div>
+        <div class="pipe">A provider maps all four onto the lead intake it already runs. The lead record and the landlord inbox stay the same, and follow-up uses only the channels the renter allowed.</div>
+      </div>
+    </div>
+  </section>
+
+  <section data-v="reference" hidden>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <h2 class="sec">Application session statuses (the UCP checkout statuses)</h2>
+      <div class="diagram"><pre class="mermaid">
+stateDiagram-v2
+  direction LR
+  [*] --> incomplete: create
+  [*] --> ready_for_complete: create
+  incomplete --> ready_for_complete: PUT
+  ready_for_complete --> incomplete: PUT
+  ready_for_complete --> completed: complete
+  ready_for_complete --> complete_in_progress: complete
+  ready_for_complete --> requires_escalation: complete
+  complete_in_progress --> completed
+  complete_in_progress --> requires_escalation
+  requires_escalation --> completed: renter finishes on site
+  incomplete --> canceled: cancel, expiry or listing gone
+  ready_for_complete --> canceled: cancel, expiry or listing gone
+  requires_escalation --> canceled: cancel, expiry or listing gone
+  completed --> [*]
+  canceled --> [*]
+</pre></div>
+      <div class="tablewrap"><table class="mid"><thead><tr><th>Status</th><th>Meaning</th><th>Final?</th><th>Agent should</th></tr></thead><tbody id="sess-body"></tbody></table></div>
+      <h2 class="sec">Application statuses (after completion)</h2>
+      <div class="diagram"><pre class="mermaid">
+stateDiagram-v2
+  direction LR
+  [*] --> submitted
+  submitted --> under_review
+  submitted --> declined
+  under_review --> approved
+  under_review --> declined
+  approved --> under_review: reconsidered
+  declined --> under_review: reconsidered
+  submitted --> withdrawn
+  under_review --> withdrawn
+  approved --> withdrawn
+  declined --> withdrawn
+  withdrawn --> [*]
+</pre></div>
+      <div class="tablewrap"><table class="mid"><thead><tr><th>Status</th><th>Meaning</th><th>Set by</th><th>Final?</th><th>Agent should</th></tr></thead><tbody id="app-body"></tbody></table></div>
+      <h2 class="sec">Tour request statuses</h2>
+      <div class="tablewrap"><table class="mid"><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody id="tour-body"></tbody></table></div>
+      <h2 class="sec">Inquiry statuses</h2>
+      <div class="tablewrap"><table class="mid"><thead><tr><th>Status</th><th>Meaning</th><th>When</th></tr></thead><tbody id="inq-body"></tbody></table></div>
+      <h2 class="sec">Messages</h2>
+      <p class="prose" style="margin:0">UCP messages ride on a <code>200</code> response: <code>{type, code, path, content_type, content}</code>. Errors add <code>severity</code>; warnings may add <code>presentation</code>, which is <code>disclosure</code> for the fair housing notice. When no resource exists (a refused create, an unknown ID, a capability that isn't active), the <code>200</code> is a UCP <code>error_response</code>: <code>{ucp, messages, continue_url?}</code> with <code>ucp.status: "error"</code>.</p>
+      <div class="tablewrap"><table class="mid"><thead><tr><th>Code</th><th>Type · severity</th><th>When</th><th>Agent should</th><th>Payload</th></tr></thead><tbody id="msg-body"></tbody></table></div>
+      <h2 class="sec">Transport errors</h2>
+      <p class="prose" style="margin:0">Body <code>{code, content, continue_url?}</code>, with UCP's codes and HTTP statuses. Codes marked as an OpenRental addition are not in UCP.</p>
+      <div class="tablewrap"><table class="mid"><thead><tr><th>HTTP</th><th>Code</th><th>When</th><th>Agent should</th><th>Payload</th></tr></thead><tbody id="err-body"></tbody></table></div>
+      <h2 class="sec">Headers</h2>
+      <div class="tablewrap"><table class="mid"><thead><tr><th>Header</th><th>Direction</th><th>Rule</th></tr></thead><tbody id="hdr-body"></tbody></table></div>
+    </div>
+  </section>
+
+  <section data-v="endpoints" hidden>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="controls">
+        <div class="field"><label for="ep-provider">Provider</label><select id="ep-provider"></select></div>
+        <p id="ep-lock" style="margin:0;color:var(--muted);font-size:13px;max-width:52ch"></p>
+      </div>
+      <p class="prose" style="margin:0">Every call in the protocol. Pick an endpoint, then an outcome, to see exactly what is sent and what comes back, errors included.</p>
+      <div class="flow">
+        <div><ol class="steps eplist" id="ep-list"></ol></div>
+        <div class="detail">
+          <h2 id="ep-title"></h2>
+          <p class="explain" id="ep-explain"></p>
+          <div class="behind"><h3>Rules</h3><ul id="ep-rules"></ul></div>
+          <div><h3 class="outh">Outcomes</h3><div class="outs" id="ep-outs"></div><p class="epnote" id="ep-note"></p></div>
+          <div class="panes">
+            <div class="pane"><header><span id="ep-req-h">Request</span><button type="button" data-epcopy="req">Copy</button></header><div id="ep-req"></div></div>
+            <div class="pane"><header><span>Response</span><button type="button" data-epcopy="res">Copy</button></header><div id="ep-res"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-v="questions" id="v-questions" hidden>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="controls">
+        <div class="field grow"><label for="faq-search">Search questions</label><input id="faq-search" type="search" placeholder="fee, webhook, ssn, co-applicant…" autocomplete="off"></div>
+        <span id="faq-count"></span>
+      </div>
+      <div class="filters" id="faq-cats" aria-label="Topics"></div>
+      <div id="faq-list"></div>
+    </div>
+  </section>
+
+  <footer>Concept demo. Example Rentals is a fictional provider. Site A, Site B and Site C do not implement OpenRental today; their providers here, and the Site A extension, show how they could. Site C's provider declares every official extension, more than its leads carry today. All people, IDs, keys and signatures are invented examples.</footer>
+</div>
+<script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js" onload="window.__drawMermaid&&window.__drawMermaid()"></script>
+</body>
+</html>

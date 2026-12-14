@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openrental.dev/schemas/2026-12-01/tour_request.json",
+  "name": "dev.openrental.leasing.tour_request",
+  "version": "2026-12-01",
+  "title": "Tour Request",
+  "description": "A request to tour a rental unit, followed until the tour is confirmed, canceled or completed.",
+  "requires": {
+    "protocol": {
+      "min": "2026-08-25"
+    }
+  },
+  "type": "object",
+  "required": [
+    "ucp",
+    "id",
+    "status",
+    "listing",
+    "renter",
+    "consent",
+    "created_at",
+    "updated_at",
+    "links"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "requested",
+              "proposed",
+              "confirmed"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "permalink_url"
+        ]
+      }
+    }
+  ],
+  "properties": {
+    "ucp": {
+      "$ref": "https://ucp.dev/2026-08-25/schemas/ucp.json#/$defs/base",
+      "ucp_request": "omit"
+    },
+    "id": {
+      "type": "string",
+      "ucp_request": "omit"
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "$ref": "https://ucp.dev/2026-08-25/schemas/common/types/message.json"
+      },
+      "ucp_request": "omit"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "https://ucp.dev/2026-08-25/schemas/common/types/link.json"
+      },
+      "description": "Must include `terms_of_service` and `privacy_policy`.",
+      "ucp_request": "omit"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "ucp_request": "omit"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "ucp_request": "omit"
+    },
+    "listing": {
+      "$ref": "https://openrental.dev/schemas/2026-12-01/common.json#/$defs/listing",
+      "ucp_request": {
+        "create": "required"
+      }
+    },
+    "renter": {
+      "$ref": "https://openrental.dev/schemas/2026-12-01/common.json#/$defs/renter",
+      "required": [
+        "first_name"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "email"
+          ]
+        },
+        {
+          "required": [
+            "phone_number"
+          ]
+        }
+      ],
+      "description": "The Renter asking for the tour. `first_name` and an `email` or `phone_number` are required; the Provider also checks that `consent.contact` allows a channel for one of them.",
+      "ucp_request": {
+        "create": "required"
+      }
+    },
+    "consent": {
+      "$ref": "https://openrental.dev/schemas/2026-12-01/common.json#/$defs/consent",
+      "ucp_request": {
+        "create": "required"
+      }
+    },
+    "client_reference": {
+      "$ref": "https://openrental.dev/schemas/2026-12-01/common.json#/$defs/client_reference",
+      "ucp_request": {
+        "create": "optional"
+      }
+    },
+    "context": {
+      "$ref": "https://ucp.dev/2026-08-25/schemas/common/types/context.json",
+      "ucp_request": {
+        "create": "optional"
+      }
+    },
+    "signals": {
+      "$ref": "https://ucp.dev/2026-08-25/schemas/common/types/signals.json",
+      "ucp_request": {
+        "create": "optional"
+      }
+    },
+    "status": {
+      "enum": [
+        "requested",
+        "proposed",
+        "confirmed",
+        "canceled",
+        "completed"
+      ],
+      "ucp_request": "omit"
+    },
+    "permalink_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Provider page where the renter confirms, moves or cancels the tour. Required while status is requested, proposed or confirmed.",
+      "ucp_request": "omit"
+    },
+    "application_id": {
+      "type": "string",
+      "description": "An application of this agent at this provider, for the same listing.",
+      "ucp_request": {
+        "create": "optional"
+      }
+    },
+    "message": {
+      "$ref": "https://openrental.dev/schemas/2026-12-01/common.json#/$defs/message_text",
+      "description": "A note from the Renter to the Landlord, such as a question about the tour.",
+      "ucp_request": {
+        "create": "optional"
+      }
+    },
+    "slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "description": "The proposed or confirmed time, RFC 3339 date-times with a time zone offset. Present once a time has been proposed.",
+      "ucp_request": "omit"
+    },
+    "canceled_by": {
+      "enum": [
+        "renter",
+        "landlord"
+      ],
+      "ucp_request": "omit"
+    }
+  },
+  "$defs": {
+    "platform_schema": {
+      "$ref": "https://openrental.dev/schemas/2026-12-01/common.json#/$defs/platform_webhook_config"
+    }
+  }
+}

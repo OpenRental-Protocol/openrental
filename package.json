@@ -1,0 +1,21 @@
+{
+  "name": "openrental",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "test": "node --test --test-timeout=60000 'tests/*.test.mjs' 'lib/**/*.test.ts'",
+    "build": "node site/build.mjs",
+    "serve": "node site/build.mjs && npx --yes serve dist",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "marked": "15.0.12",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openrental.dev/schemas/2026-12-01/error.json",
+  "title": "Transport Error",
+  "description": "Body of a non-2xx response.",
+  "type": "object",
+  "required": [
+    "code",
+    "content"
+  ],
+  "properties": {
+    "code": {
+      "type": "string",
+      "examples": [
+        "invalid_request",
+        "version_unsupported",
+        "invalid_profile_url",
+        "profile_unreachable",
+        "profile_malformed",
+        "profile_not_trusted",
+        "signature_missing",
+        "signature_invalid",
+        "key_not_found",
+        "digest_mismatch",
+        "algorithm_unsupported",
+        "idempotency_conflict",
+        "idempotency_in_progress",
+        "invalid_state",
+        "body_too_large",
+        "rate_limited"
+      ]
+    },
+    "content": {
+      "type": "string"
+    },
+    "continue_url": {
+      "type": "string",
+      "format": "uri"
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openrental.dev/schemas/2026-12-01/common.json",
+  "title": "OpenRental common types",
+  "$defs": {
+    "listing": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 2048,
+          "description": "The listing page the renter is looking at. The provider identifies the listing from it."
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 255,
+          "description": "The provider's own listing ID. Agents send it only when they know it; providers return it in responses."
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Unit within a building."
+        },
+        "model_id": {
+          "type": "string",
+          "maxLength": 255,
+          "description": "Floorplan or unit model in a multifamily property."
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "description": "The listing the resource is about."
+    },
+    "renter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "first_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "last_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "phone_number": {
+          "type": "string",
+          "pattern": "^\\+[1-9][0-9]{6,14}$",
+          "description": "E.164 format."
+        }
+      },
+      "description": "The Renter: the prospective tenant who sends the inquiry, requests the tour or applies. Closed: no other personal data is accepted."
+    },
+    "consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "granted_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "The text the renter approved."
+        },
+        "contact": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "email": {
+              "type": "boolean"
+            },
+            "sms": {
+              "type": "boolean"
+            },
+            "calls": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "email",
+            "sms",
+            "calls"
+          ],
+          "description": "Channels the provider may use to contact the renter."
+        }
+      },
+      "required": [
+        "granted_at",
+        "statement",
+        "contact"
+      ],
+      "description": "The renter's approval to share this data with this listing."
+    },
+    "client_reference": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 255,
+          "description": "The agent's own ID for this request."
+        }
+      },
+      "description": "The agent's own reference, echoed back on the resource."
+    },
+    "message_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "application_confirmation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "permalink_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Page on the provider's site where the renter can see the application."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable reference shown to the renter."
+        }
+      },
+      "required": [
+        "id",
+        "permalink_url"
+      ],
+      "description": "The rental application a completed session created."
+    },
+    "platform_webhook_config": {
+      "type": "object",
+      "required": [
+        "webhook_url"
+      ],
+      "properties": {
+        "webhook_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL where the provider sends this capability's events."
+        }
+      }
+    },
+    "policy_type": {
+      "type": "string",
+      "description": "Policy type (reverse-DNS). Open vocabulary; well-known values: `dev.openrental.leasing.policy.application`, `dev.openrental.leasing.policy.screening`, `dev.openrental.leasing.policy.fair_housing`. Consumers MUST tolerate unknown values.",
+      "examples": [
+        "dev.openrental.leasing.policy.application",
+        "dev.openrental.leasing.policy.screening",
+        "dev.openrental.leasing.policy.fair_housing"
+      ]
+    }
+  }
+}

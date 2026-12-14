@@ -1,0 +1,97 @@
+{
+  "title": "Inquiry webhook with a Landlord reply",
+  "request": "POST https://agent.acme.example/openrental/webhooks",
+  "spec": {
+    "direction": "response",
+    "schema": "inquiry",
+    "active": [
+      "dev.openrental.leasing.inquiry",
+      "dev.openrental.leasing.move",
+      "dev.openrental.leasing.conversation",
+      "com.example.leasing.renter_profile"
+    ]
+  },
+  "body": {
+    "ucp": {
+      "version": "2026-08-25",
+      "status": "success",
+      "capabilities": {
+        "dev.openrental.leasing.inquiry": [
+          {
+            "version": "2026-12-01"
+          }
+        ],
+        "dev.openrental.leasing.move": [
+          {
+            "version": "2026-12-01"
+          }
+        ],
+        "dev.openrental.leasing.conversation": [
+          {
+            "version": "2026-12-01"
+          }
+        ],
+        "com.example.leasing.renter_profile": [
+          {
+            "version": "2026-12-01"
+          }
+        ]
+      }
+    },
+    "id": "ori_01JD7Q4KAA",
+    "status": "answered",
+    "listing": {
+      "url": "https://www.example.com/listings/4127-elm-st-unit-4b"
+    },
+    "renter": {
+      "first_name": "Maya",
+      "last_name": "Chen",
+      "email": "maya.chen@example.com",
+      "phone_number": "+14155550123"
+    },
+    "message": "Is the unit still available, and are cats allowed?",
+    "consent": {
+      "granted_at": "2026-11-16T19:58:02Z",
+      "statement": "Send my inquiry to this listing.",
+      "contact": {
+        "email": true,
+        "sms": false,
+        "calls": false
+      }
+    },
+    "client_reference": {
+      "id": "acme-inq-20261116-0043"
+    },
+    "move": {
+      "move_in_date": "2027-01-15"
+    },
+    "links": [
+      {
+        "type": "terms_of_service",
+        "url": "https://www.example.com/legal/terms"
+      },
+      {
+        "type": "privacy_policy",
+        "url": "https://www.example.com/legal/privacy"
+      }
+    ],
+    "created_at": "2026-11-16T20:00:00Z",
+    "updated_at": "2026-11-16T22:14:00Z",
+    "conversation": {
+      "entries": [
+        {
+          "id": "cve_01",
+          "from": "renter",
+          "content": "Is the unit still available, and are cats allowed?",
+          "created_at": "2026-11-16T20:00:00Z"
+        },
+        {
+          "id": "cve_02",
+          "from": "landlord",
+          "content": "Yes, it's available from January 1, and one cat is fine.",
+          "created_at": "2026-11-16T22:14:00Z"
+        }
+      ]
+    }
+  }
+}

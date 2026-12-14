@@ -1,0 +1,48 @@
+# OpenRental Protocol
+
+> An open, extensible protocol for AI agents in real estate and rentals. OpenRental is a vendor service of the Universal Commerce Protocol (UCP). Its service name is `dev.openrental.leasing`, version 2026-12-01 (Working Draft), and it builds on UCP 2026-08-25. Agents send inquiries, tour requests and rental applications to listing sites and follow them through signed webhooks.
+
+## Specification
+
+- [Home](https://openrental.dev/): What OpenRental is, how it builds on UCP, and how it is extensible.
+- [Getting Started](https://openrental.dev/spec/2026-12-01/getting-started/): Walkthrough for Agent and Provider developers: discover, create, update, complete, receive webhooks.
+- [Overview](https://openrental.dev/spec/2026-12-01/): Roles, discovery at /.well-known/ucp, negotiation and active extensions, envelope, amounts, consent, validation, handoff, policies, transports.
+- [REST Binding](https://openrental.dev/spec/2026-12-01/rest/): Discovery of the endpoint, headers, status codes, transport errors and business outcomes, signing, webhooks, security and conformance shared by every capability's REST operations.
+- [Glossary](https://openrental.dev/spec/2026-12-01/glossary/): Roles, protocol terms, leasing terms and acronyms.
+
+## Leasing Capabilities
+
+- [Application Session](https://openrental.dev/spec/2026-12-01/leasing/application-session/): Draft a rental application and submit it.
+- [Application Session REST Binding](https://openrental.dev/spec/2026-12-01/leasing/application-session/rest/): Endpoints, examples and the status and error codes specific to application sessions.
+- [Application](https://openrental.dev/spec/2026-12-01/leasing/application/): Follow a submitted rental application to the landlord's decision to approve or deny it, with webhooks.
+- [Application REST Binding](https://openrental.dev/spec/2026-12-01/leasing/application/rest/): Endpoints, the application webhook, examples and the codes specific to applications.
+- [Inquiry](https://openrental.dev/spec/2026-12-01/leasing/inquiry/): Send an inquiry about a listing.
+- [Inquiry REST Binding](https://openrental.dev/spec/2026-12-01/leasing/inquiry/rest/): Endpoints, the inquiry webhook, examples and the codes specific to inquiries.
+- [Tour Request](https://openrental.dev/spec/2026-12-01/leasing/tour-request/): Request a tour of a rental unit and follow it until it is confirmed, canceled or completed.
+- [Tour Request REST Binding](https://openrental.dev/spec/2026-12-01/leasing/tour-request/rest/): Endpoints, the tour request webhook, examples and the codes specific to tour requests.
+
+## Extensions
+
+- [Move](https://openrental.dev/spec/2026-12-01/leasing/extensions/move/): The renter's desired move-in date on inquiries, tour requests and application sessions.
+- [Household](https://openrental.dev/spec/2026-12-01/leasing/extensions/household/): Application sessions only: occupant pool (co-applicants, occupants, guarantors) as adult or minor, occupant count and pets, without asking about familial status (Fair Housing Act).
+- [Financials](https://openrental.dev/spec/2026-12-01/leasing/extensions/financials/): Application sessions only: self-reported gross income and other income in minor units per month or year, and FICO credit score bands.
+- [Employment](https://openrental.dev/spec/2026-12-01/leasing/extensions/employment/): Application sessions only: employment status, employer, job title and start date.
+- [Rental History](https://openrental.dev/spec/2026-12-01/leasing/extensions/rental-history/): Application sessions only: current and previous residences with address, dates, monthly rent, landlord reference permission and reason for leaving.
+- [Vehicles](https://openrental.dev/spec/2026-12-01/leasing/extensions/vehicles/): Application sessions only: vehicles the household will park at the property.
+- [Conversation](https://openrental.dev/spec/2026-12-01/leasing/extensions/conversation/): Replies between landlord and renter on inquiries, tours and applications.
+- [Tour Booking](https://openrental.dev/spec/2026-12-01/leasing/extensions/tour-booking/): Tour requests only: time windows the renter approved; sending them lets the provider book a tour inside them.
+
+## Reference
+
+- [Provider Extensions](https://openrental.dev/spec/2026-12-01/provider-extensions/): Which fields belong in the core, official extensions or a provider's own extension, the `<provider>_<name>` rule, and worked examples for Site A's lead details and for the renter profile of a fictional Provider, Example Rentals.
+- [Signatures and Security](https://openrental.dev/spec/2026-12-01/signatures/): Transport security, RFC 9421 signing, Content-Digest, idempotency, Request-Id, allowlists and webhook verification.
+- [Reference](https://openrental.dev/spec/2026-12-01/reference/): Messages, severities, message codes, transport errors, validation and shared entities.
+- [Versioning](https://openrental.dev/spec/2026-12-01/versioning/): Protocol and capability versions, maturity stages, compatible and breaking changes.
+- [Changelog 2026-12-01](https://openrental.dev/changelog/2026-12-01/): What this version defines and how it builds on UCP 2026-08-25.
+- [Schemas](https://openrental.dev/schemas/2026-12-01/): JSON Schema 2020-12 for every resource and extension.
+- [OpenAPI](https://openrental.dev/services/2026-12-01/leasing/rest.openapi.json): OpenAPI 3.1 document for the REST binding of the dev.openrental.leasing service.
+
+## Optional
+
+- [Interactive Demo](https://openrental.dev/demo/): Cases, payloads and errors against sample providers.
+- [GitHub](https://github.com/OpenRental-Protocol/openrental): Source of the specification, schemas, OpenAPI document and site, under Apache 2.0.

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openrental.dev/schemas/2026-12-01/move.json",
+  "name": "dev.openrental.leasing.move",
+  "version": "2026-12-01",
+  "title": "Move",
+  "description": "The Renter's desired move-in date, the one move field that more than one listing site sends with its leads.",
+  "requires": {
+    "protocol": {
+      "min": "2026-08-25"
+    },
+    "capabilities": {
+      "dev.openrental.leasing.application_session": {
+        "min": "2026-12-01"
+      },
+      "dev.openrental.leasing.tour_request": {
+        "min": "2026-12-01"
+      },
+      "dev.openrental.leasing.inquiry": {
+        "min": "2026-12-01"
+      }
+    }
+  },
+  "$defs": {
+    "dev.openrental.leasing.application_session": {
+      "allOf": [
+        {
+          "$ref": "https://openrental.dev/schemas/2026-12-01/application_session.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "move": {
+              "$ref": "https://openrental.dev/schemas/2026-12-01/move.json#/$defs/move",
+              "ucp_request": {
+                "create": "optional",
+                "update": "optional"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "dev.openrental.leasing.tour_request": {
+      "allOf": [
+        {
+          "$ref": "https://openrental.dev/schemas/2026-12-01/tour_request.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "move": {
+              "$ref": "https://openrental.dev/schemas/2026-12-01/move.json#/$defs/move",
+              "ucp_request": {
+                "create": "optional"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "dev.openrental.leasing.inquiry": {
+      "allOf": [
+        {
+          "$ref": "https://openrental.dev/schemas/2026-12-01/inquiry.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "move": {
+              "$ref": "https://openrental.dev/schemas/2026-12-01/move.json#/$defs/move",
+              "ucp_request": {
+                "create": "optional"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "move": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "move_in_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Desired move-in date."
+        }
+      }
+    }
+  }
+}

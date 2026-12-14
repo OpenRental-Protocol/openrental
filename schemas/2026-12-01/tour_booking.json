@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openrental.dev/schemas/2026-12-01/tour_booking.json",
+  "name": "dev.openrental.leasing.tour_booking",
+  "version": "2026-12-01",
+  "title": "Tour Booking",
+  "description": "Time windows the Renter approved. Sending them is the Renter's permission for the Provider to book a tour inside them.",
+  "requires": {
+    "protocol": {
+      "min": "2026-08-25"
+    },
+    "capabilities": {
+      "dev.openrental.leasing.tour_request": {
+        "min": "2026-12-01"
+      }
+    }
+  },
+  "$defs": {
+    "dev.openrental.leasing.tour_request": {
+      "allOf": [
+        {
+          "$ref": "https://openrental.dev/schemas/2026-12-01/tour_request.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tour_booking": {
+              "$ref": "https://openrental.dev/schemas/2026-12-01/tour_booking.json#/$defs/tour_booking",
+              "ucp_request": {
+                "create": "optional"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "tour_booking": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "windows"
+      ],
+      "properties": {
+        "windows": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "https://openrental.dev/schemas/2026-12-01/tour_booking.json#/$defs/window"
+          },
+          "description": "When the Renter can tour. The Provider may book a slot inside any of them."
+        }
+      }
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end"
+      ],
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Start of the window, with a time zone offset."
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time",
+          "description": "End of the window, with a time zone offset."
+        }
+      }
+    }
+  }
+}

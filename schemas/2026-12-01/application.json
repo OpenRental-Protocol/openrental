@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openrental.dev/schemas/2026-12-01/application.json",
+  "name": "dev.openrental.leasing.application",
+  "version": "2026-12-01",
+  "title": "Application",
+  "description": "A submitted rental application, followed to the landlord's decision to approve or deny it (UCP order pattern).",
+  "requires": {
+    "protocol": {
+      "min": "2026-08-25"
+    }
+  },
+  "type": "object",
+  "required": [
+    "ucp",
+    "id",
+    "status",
+    "application_session_id",
+    "listing",
+    "permalink_url",
+    "created_at",
+    "updated_at",
+    "links"
+  ],
+  "properties": {
+    "ucp": {
+      "$ref": "https://ucp.dev/2026-08-25/schemas/ucp.json#/$defs/base"
+    },
+    "id": {
+      "type": "string"
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "$ref": "https://ucp.dev/2026-08-25/schemas/common/types/message.json"
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "https://ucp.dev/2026-08-25/schemas/common/types/link.json"
+      },
+      "description": "Must include `terms_of_service` and `privacy_policy`."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "listing": {
+      "$ref": "https://openrental.dev/schemas/2026-12-01/common.json#/$defs/listing"
+    },
+    "status": {
+      "enum": [
+        "submitted",
+        "under_review",
+        "approved",
+        "declined",
+        "withdrawn"
+      ]
+    },
+    "application_session_id": {
+      "type": "string",
+      "description": "The session this application was completed from."
+    },
+    "permalink_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Page on the provider's site where the renter can see the application."
+    },
+    "submitted_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "platform_schema": {
+      "$ref": "https://openrental.dev/schemas/2026-12-01/common.json#/$defs/platform_webhook_config"
+    }
+  }
+}

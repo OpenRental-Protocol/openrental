@@ -1,0 +1,231 @@
+{
+  "title": "Session ready to complete",
+  "request": "PUT https://api.example.com/openrental/application-sessions/ors_01JD7Q4K8M",
+  "spec": {
+    "direction": "response",
+    "schema": "application_session",
+    "active": [
+      "dev.openrental.leasing.application_session",
+      "dev.openrental.leasing.move",
+      "dev.openrental.leasing.household",
+      "dev.openrental.leasing.financials",
+      "dev.openrental.leasing.employment",
+      "dev.openrental.leasing.rental_history",
+      "dev.openrental.leasing.vehicles",
+      "com.example.leasing.renter_profile"
+    ]
+  },
+  "body": {
+    "ucp": {
+      "version": "2026-08-25",
+      "status": "success",
+      "capabilities": {
+        "dev.openrental.leasing.application_session": [
+          {
+            "version": "2026-12-01"
+          }
+        ],
+        "dev.openrental.leasing.move": [
+          {
+            "version": "2026-12-01"
+          }
+        ],
+        "dev.openrental.leasing.household": [
+          {
+            "version": "2026-12-01"
+          }
+        ],
+        "dev.openrental.leasing.financials": [
+          {
+            "version": "2026-12-01"
+          }
+        ],
+        "dev.openrental.leasing.employment": [
+          {
+            "version": "2026-12-01"
+          }
+        ],
+        "dev.openrental.leasing.rental_history": [
+          {
+            "version": "2026-12-01"
+          }
+        ],
+        "dev.openrental.leasing.vehicles": [
+          {
+            "version": "2026-12-01"
+          }
+        ],
+        "com.example.leasing.renter_profile": [
+          {
+            "version": "2026-12-01"
+          }
+        ]
+      }
+    },
+    "id": "ors_01JD7Q4K8M",
+    "status": "ready_for_complete",
+    "listing": {
+      "url": "https://www.example.com/listings/4127-elm-st-unit-4b"
+    },
+    "renter": {
+      "first_name": "Maya",
+      "last_name": "Chen",
+      "email": "maya.chen@example.com",
+      "phone_number": "+14155550123"
+    },
+    "message": "Hi, I'm relocating for work and would love to tour the unit this week.",
+    "consent": {
+      "granted_at": "2026-11-16T19:58:02Z",
+      "statement": "Share my rental profile with this listing so I can apply.",
+      "contact": {
+        "email": true,
+        "sms": true,
+        "calls": false
+      }
+    },
+    "client_reference": {
+      "id": "acme-inq-20261116-0042"
+    },
+    "move": {
+      "move_in_date": "2027-01-15"
+    },
+    "occupants": [
+      {
+        "id": "occ_1",
+        "role": "primary",
+        "age_group": "adult"
+      }
+    ],
+    "occupant_count": 1,
+    "pets": [
+      {
+        "type": "cat",
+        "count": 1
+      }
+    ],
+    "financials": {
+      "income": {
+        "amount": 9600000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "other_income": [
+        {
+          "source": "part_time_job",
+          "amount": 600000,
+          "currency": "USD",
+          "period": "year"
+        }
+      ],
+      "credit_score_range": {
+        "band": "good"
+      }
+    },
+    "employment": {
+      "status": "employed",
+      "employer": "Example Co",
+      "job_title": "Software Engineer",
+      "start_date": "2024-03-01"
+    },
+    "rental_history": {
+      "residences": [
+        {
+          "address": {
+            "street_address": "2201 E 6th St",
+            "address_locality": "Austin",
+            "address_region": "TX",
+            "postal_code": "78702",
+            "address_country": "US"
+          },
+          "move_in_date": "2023-06-01",
+          "monthly_rent": 210000,
+          "currency": "USD",
+          "landlord_contact_allowed": true,
+          "reason_for_leaving": "Relocating for work"
+        }
+      ]
+    },
+    "vehicles": [
+      {
+        "type": "car",
+        "make": "Toyota",
+        "model": "Corolla",
+        "year": 2019
+      }
+    ],
+    "example_renter_profile": {
+      "tour_availability": {
+        "timezone": "America/Los_Angeles",
+        "weekly": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "part": "evening"
+          },
+          {
+            "days": [
+              "sat",
+              "sun"
+            ],
+            "from": "10:00",
+            "to": "16:00"
+          }
+        ],
+        "earliest_date": "2026-11-18",
+        "notes": "Weekday evenings after work, weekends anytime",
+        "stated_at": "2026-11-16T19:57:40Z"
+      }
+    },
+    "links": [
+      {
+        "type": "terms_of_service",
+        "url": "https://www.example.com/legal/terms"
+      },
+      {
+        "type": "privacy_policy",
+        "url": "https://www.example.com/legal/privacy"
+      }
+    ],
+    "updated_at": "2026-11-16T20:01:35Z",
+    "messages": [
+      {
+        "type": "warning",
+        "code": "dev.openrental.leasing.policy.fair_housing",
+        "path": "$.listing",
+        "content_type": "plain",
+        "content": "Equal housing opportunity: Example Rentals and the landlord follow federal, state and local fair housing laws.",
+        "presentation": "disclosure"
+      }
+    ],
+    "policies": [
+      {
+        "type": "dev.openrental.leasing.policy.application",
+        "description": {
+          "plain": "How rental applications are handled: the landlord sees the application only after it is submitted, and the provider keeps it while the listing is open."
+        },
+        "url": "https://www.example.com/legal/rental-applications"
+      },
+      {
+        "type": "dev.openrental.leasing.policy.screening",
+        "description": {
+          "plain": "An application fee or tenant screening (credit and background check), when the landlord asks for one, happens on the provider's own site with the renter's separate agreement."
+        },
+        "url": "https://www.example.com/legal/screening"
+      },
+      {
+        "type": "dev.openrental.leasing.policy.fair_housing",
+        "description": {
+          "plain": "Equal housing opportunity. Decisions follow federal, state and local fair housing laws."
+        },
+        "url": "https://www.example.com/legal/fair-housing"
+      }
+    ],
+    "created_at": "2026-11-16T20:00:00Z",
+    "expires_at": "2026-11-17T02:01:35Z"
+  }
+}

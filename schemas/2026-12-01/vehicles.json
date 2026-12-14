@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openrental.dev/schemas/2026-12-01/vehicles.json",
+  "name": "dev.openrental.leasing.vehicles",
+  "version": "2026-12-01",
+  "title": "Vehicles",
+  "description": "Vehicles the household will park at the property, as asked on a rental application.",
+  "requires": {
+    "protocol": {
+      "min": "2026-08-25"
+    },
+    "capabilities": {
+      "dev.openrental.leasing.application_session": {
+        "min": "2026-12-01"
+      }
+    }
+  },
+  "$defs": {
+    "dev.openrental.leasing.application_session": {
+      "allOf": [
+        {
+          "$ref": "https://openrental.dev/schemas/2026-12-01/application_session.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "vehicles": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "$ref": "https://openrental.dev/schemas/2026-12-01/vehicles.json#/$defs/vehicle"
+              },
+              "ucp_request": {
+                "create": "optional",
+                "update": "optional"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "vehicle": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Open vocabulary; well-known values: `car`, `motorcycle`, `truck`, `other`. Consumers MUST tolerate unknown values.",
+          "examples": [
+            "car",
+            "motorcycle",
+            "truck",
+            "other"
+          ]
+        },
+        "make": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "year": {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 2100
+        }
+      }
+    }
+  }
+}

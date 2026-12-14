@@ -1,0 +1,73 @@
+{
+  "title": "Create a tour request (Site A concept, with its lead extension)",
+  "request": "POST https://api.site-a.example/openrental/tour-requests",
+  "spec": {
+    "schema": "tour_request",
+    "direction": "request",
+    "op": "create"
+  },
+  "body": {
+    "listing": {
+      "url": "https://site-a.example/rentals/1450-Valencia-St-San-Francisco-CA-94110/2081234567/",
+      "id": "2081234567"
+    },
+    "renter": {
+      "first_name": "Maya",
+      "last_name": "Chen",
+      "email": "maya.chen@example.com",
+      "phone_number": "+14155550123"
+    },
+    "consent": {
+      "granted_at": "2026-11-16T19:58:02Z",
+      "statement": "Share my rental profile with this listing so I can apply.",
+      "contact": {
+        "email": true,
+        "sms": true,
+        "calls": false
+      }
+    },
+    "client_reference": {
+      "id": "acme-inq-20261116-0044"
+    },
+    "move": {
+      "move_in_date": "2027-01-15"
+    },
+    "site_a_lead": {
+      "move_in_timeframe": "month",
+      "lease_length_months": 12,
+      "moving_from": {
+        "address_locality": "Austin",
+        "address_region": "TX",
+        "address_country": "US"
+      },
+      "reason_for_moving": "Job relocation",
+      "introduction": "Software engineer relocating from Austin.",
+      "smoker": false,
+      "pets": [
+        {
+          "type": "cat",
+          "count": 1
+        }
+      ],
+      "income": {
+        "amount": 9600000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "credit_score_range": {
+        "band": "good"
+      },
+      "search_preferences": {
+        "bedrooms": 2,
+        "bathrooms": 1,
+        "property_types": [
+          "apartment"
+        ],
+        "neighborhoods": [
+          "Mission"
+        ],
+        "parking": "street"
+      }
+    }
+  }
+}

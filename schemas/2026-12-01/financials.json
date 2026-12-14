@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openrental.dev/schemas/2026-12-01/financials.json",
+  "name": "dev.openrental.leasing.financials",
+  "version": "2026-12-01",
+  "title": "Financials",
+  "description": "Self-reported income and credit score range on a rental application. Never a credit report.",
+  "requires": {
+    "protocol": {
+      "min": "2026-08-25"
+    },
+    "capabilities": {
+      "dev.openrental.leasing.application_session": {
+        "min": "2026-12-01"
+      }
+    }
+  },
+  "$defs": {
+    "dev.openrental.leasing.application_session": {
+      "allOf": [
+        {
+          "$ref": "https://openrental.dev/schemas/2026-12-01/application_session.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "financials": {
+              "$ref": "https://openrental.dev/schemas/2026-12-01/financials.json#/$defs/financials",
+              "ucp_request": {
+                "create": "optional",
+                "update": "optional"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "financials": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "income": {
+          "$ref": "https://openrental.dev/schemas/2026-12-01/financials.json#/$defs/income"
+        },
+        "other_income": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "$ref": "https://openrental.dev/schemas/2026-12-01/financials.json#/$defs/other_income"
+          }
+        },
+        "credit_score_range": {
+          "$ref": "https://openrental.dev/schemas/2026-12-01/financials.json#/$defs/credit_score_range"
+        }
+      }
+    },
+    "income": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "$ref": "https://ucp.dev/2026-08-25/schemas/common/types/amount.json"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "description": "ISO 4217."
+        },
+        "period": {
+          "enum": [
+            "month",
+            "year"
+          ]
+        }
+      },
+      "required": [
+        "amount",
+        "currency",
+        "period"
+      ],
+      "description": "Gross income before taxes and deductions, in minor units, per period."
+    },
+    "other_income": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "description": "Open vocabulary; well-known values: `part_time_job`, `self_employment`, `benefits`, `investments`, `child_support`, `other`. Consumers MUST tolerate unknown values.",
+          "examples": [
+            "part_time_job",
+            "self_employment",
+            "benefits",
+            "investments",
+            "child_support",
+            "other"
+          ]
+        },
+        "amount": {
+          "$ref": "https://ucp.dev/2026-08-25/schemas/common/types/amount.json"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "description": "ISO 4217."
+        },
+        "period": {
+          "enum": [
+            "month",
+            "year"
+          ]
+        }
+      },
+      "required": [
+        "source",
+        "amount",
+        "currency",
+        "period"
+      ],
+      "description": "Income besides the main job, gross, per period."
+    },
+    "credit_score_range": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "band": {
+          "enum": [
+            "poor",
+            "fair",
+            "good",
+            "very_good",
+            "exceptional"
+          ],
+          "description": "FICO bands: poor 300-579, fair 580-669, good 670-739, very_good 740-799, exceptional 800-850."
+        },
+        "min": {
+          "type": "integer",
+          "minimum": 300,
+          "maximum": 850
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 300,
+          "maximum": 850
+        }
+      },
+      "description": "Either a FICO band or a min/max range, never both.",
+      "dependentRequired": {
+        "min": [
+          "max"
+        ],
+        "max": [
+          "min"
+        ]
+      },
+      "oneOf": [
+        {
+          "required": [
+            "band"
+          ]
+        },
+        {
+          "required": [
+            "min",
+            "max"
+          ]
+        }
+      ]
+    }
+  }
+}

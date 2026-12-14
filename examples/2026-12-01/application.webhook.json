@@ -1,0 +1,63 @@
+{
+  "title": "Application webhook (current-state snapshot)",
+  "request": "POST https://agent.acme.example/openrental/webhooks",
+  "spec": {
+    "direction": "response",
+    "schema": "application",
+    "active": [
+      "dev.openrental.leasing.application",
+      "dev.openrental.leasing.conversation"
+    ]
+  },
+  "body": {
+    "ucp": {
+      "version": "2026-08-25",
+      "status": "success",
+      "capabilities": {
+        "dev.openrental.leasing.application": [
+          {
+            "version": "2026-12-01"
+          }
+        ],
+        "dev.openrental.leasing.conversation": [
+          {
+            "version": "2026-12-01"
+          }
+        ]
+      }
+    },
+    "id": "ora_01JD7Q4K9P",
+    "status": "submitted",
+    "application_session_id": "ors_01JD7Q4K8M",
+    "listing": {
+      "url": "https://www.example.com/listings/4127-elm-st-unit-4b"
+    },
+    "permalink_url": "https://www.example.com/applications/ora_01JD7Q4K9P",
+    "links": [
+      {
+        "type": "terms_of_service",
+        "url": "https://www.example.com/legal/terms"
+      },
+      {
+        "type": "privacy_policy",
+        "url": "https://www.example.com/legal/privacy"
+      }
+    ],
+    "messages": [
+      {
+        "type": "warning",
+        "code": "dev.openrental.leasing.policy.fair_housing",
+        "path": "$.listing",
+        "content_type": "plain",
+        "content": "Equal housing opportunity: Example Rentals and the landlord follow federal, state and local fair housing laws.",
+        "presentation": "disclosure"
+      }
+    ],
+    "created_at": "2026-11-16T20:02:00Z",
+    "submitted_at": "2026-11-16T20:02:00Z",
+    "updated_at": "2026-11-16T20:02:00Z",
+    "conversation": {
+      "entries": []
+    }
+  }
+}

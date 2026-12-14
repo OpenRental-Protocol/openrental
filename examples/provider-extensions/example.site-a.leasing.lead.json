@@ -1,0 +1,261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://site-a.example/openrental/2026-12-01/lead.json",
+  "name": "example.site-a.leasing.lead",
+  "version": "2026-12-01",
+  "title": "Site A lead details (example)",
+  "description": "Example provider extension: fields only Site A's leads carry. Published by Site A on its own domain; shown here as an illustration.",
+  "requires": {
+    "protocol": {
+      "min": "2026-08-25"
+    },
+    "capabilities": {
+      "dev.openrental.leasing.inquiry": {
+        "min": "2026-12-01"
+      },
+      "dev.openrental.leasing.tour_request": {
+        "min": "2026-12-01"
+      },
+      "dev.openrental.leasing.application_session": {
+        "min": "2026-12-01"
+      }
+    }
+  },
+  "$defs": {
+    "dev.openrental.leasing.inquiry": {
+      "allOf": [
+        {
+          "$ref": "https://openrental.dev/schemas/2026-12-01/inquiry.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "site_a_lead": {
+              "$ref": "#/$defs/site_a_lead",
+              "ucp_request": {
+                "create": "optional",
+                "update": "optional"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "dev.openrental.leasing.tour_request": {
+      "allOf": [
+        {
+          "$ref": "https://openrental.dev/schemas/2026-12-01/tour_request.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "site_a_lead": {
+              "$ref": "#/$defs/site_a_lead",
+              "ucp_request": {
+                "create": "optional",
+                "update": "optional"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "dev.openrental.leasing.application_session": {
+      "allOf": [
+        {
+          "$ref": "https://openrental.dev/schemas/2026-12-01/application_session.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "site_a_lead": {
+              "$ref": "#/$defs/site_a_lead",
+              "ucp_request": {
+                "create": "optional",
+                "update": "optional"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "site_a_lead": {
+      "type": "object",
+      "description": "Lead details Site A collects on every lead type that are not part of the OpenRental core.",
+      "properties": {
+        "move_in_timeframe": {
+          "type": "string",
+          "description": "Open vocabulary; well-known values: `asap`, `week`, `two_weeks`, `month`, `two_months`, `flexible`. Consumers MUST tolerate unknown values.",
+          "examples": [
+            "asap",
+            "week",
+            "two_weeks",
+            "month",
+            "two_months",
+            "flexible"
+          ]
+        },
+        "lease_length_months": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 36
+        },
+        "moving_from": {
+          "type": "object",
+          "properties": {
+            "address_locality": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "address_region": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "address_country": {
+              "type": "string",
+              "description": "Country, preferably ISO 3166-1 alpha-2 (UCP postal address)."
+            }
+          },
+          "description": "Where the renter lives now. Field names follow UCP postal address."
+        },
+        "reason_for_moving": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "introduction": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "smoker": {
+          "type": "boolean"
+        },
+        "pets": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/pet"
+          }
+        },
+        "income": {
+          "$ref": "https://openrental.dev/schemas/2026-12-01/financials.json#/$defs/income"
+        },
+        "credit_score_range": {
+          "$ref": "https://openrental.dev/schemas/2026-12-01/financials.json#/$defs/credit_score_range"
+        },
+        "employment": {
+          "$ref": "https://openrental.dev/schemas/2026-12-01/employment.json#/$defs/employment"
+        },
+        "search_preferences": {
+          "$ref": "#/$defs/search_preferences"
+        },
+        "application_fee": {
+          "type": "object",
+          "ucp_request": "omit",
+          "description": "Response only, on application sessions: the fee charged on Site A at continue_url.",
+          "properties": {
+            "amount": {
+              "$ref": "https://ucp.dev/2026-08-25/schemas/common/types/amount.json"
+            },
+            "currency": {
+              "type": "string"
+            },
+            "refundable": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "pet": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Open vocabulary; well-known values: `dog`, `cat`, `bird`, `fish`, `small_animal`, `reptile`, `other`. Consumers MUST tolerate unknown values.",
+          "examples": [
+            "dog",
+            "cat",
+            "bird",
+            "fish",
+            "small_animal",
+            "reptile",
+            "other"
+          ]
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "default": 1
+        },
+        "size": {
+          "type": "string",
+          "description": "Open vocabulary; well-known values: `small`, `medium`, `large`. Consumers MUST tolerate unknown values.",
+          "examples": [
+            "small",
+            "medium",
+            "large"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 300
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "search_preferences": {
+      "type": "object",
+      "properties": {
+        "bedrooms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "bathrooms": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20,
+          "multipleOf": 0.5
+        },
+        "property_types": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "description": "Open vocabulary; well-known values: `apartment`, `condo`, `house`, `townhouse`, `room`, `other`. Consumers MUST tolerate unknown values.",
+            "examples": [
+              "apartment",
+              "condo",
+              "house",
+              "townhouse",
+              "room",
+              "other"
+            ]
+          }
+        },
+        "neighborhoods": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "maxLength": 100
+          }
+        },
+        "parking": {
+          "type": "string",
+          "description": "Open vocabulary; well-known values: `none`, `street`, `garage`, `off_street`, `any`. Consumers MUST tolerate unknown values.",
+          "examples": [
+            "none",
+            "street",
+            "garage",
+            "off_street",
+            "any"
+          ]
+        }
+      }
+    }
+  }
+}

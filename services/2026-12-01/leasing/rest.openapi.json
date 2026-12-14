@@ -1,0 +1,2283 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OpenRental Leasing Service",
+    "version": "2026-12-01",
+    "summary": "REST binding for the dev.openrental.leasing UCP vendor service.",
+    "description": "Canonical REST interface for the OpenRental leasing service (`dev.openrental.leasing`), a vendor service on the Universal Commerce Protocol (UCP) `2026-08-25`. Published at https://openrental.dev/services/2026-12-01/leasing/rest.openapi.json.\n\nSchema references are logical pointers: the actual payload shape is the resource schema composed with every extension active for that resource after negotiation.\n\n**Endpoint Resolution:** This document defines operations only. The base URL MUST be obtained from the Provider's profile at `/.well-known/ucp` under `services[\"dev.openrental.leasing\"][transport=rest].endpoint`. The `{endpoint}` server variable below is a placeholder for tooling compatibility.\n\n**Errors:** business outcomes are HTTP `200` (or `201`) with a UCP envelope and `messages`; a business outcome where no resource exists is a UCP `error_response` with `ucp.status: \"error\"`. Transport errors are non-2xx responses whose body is `error.json`: a `code`, a `content` and an optional `continue_url`.",
+    "license": {
+      "name": "Apache 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    }
+  },
+  "externalDocs": {
+    "description": "OpenRental REST Binding: headers, status codes, errors, signing and webhooks shared by every operation",
+    "url": "https://openrental.dev/spec/2026-12-01/rest/"
+  },
+  "servers": [
+    {
+      "url": "{endpoint}",
+      "description": "Provider-supplied endpoint from the UCP profile",
+      "variables": {
+        "endpoint": {
+          "default": "https://api.example.com/openrental",
+          "description": "Obtain from /.well-known/ucp → services[\"dev.openrental.leasing\"][transport=rest].endpoint"
+        }
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "Application Session",
+      "description": "`dev.openrental.leasing.application_session`: a draft rental application the Agent fills in and completes (UCP checkout pattern)."
+    },
+    {
+      "name": "Application",
+      "description": "`dev.openrental.leasing.application`: a submitted rental application, followed to the landlord's decision to approve or deny it (UCP order pattern)."
+    },
+    {
+      "name": "Inquiry",
+      "description": "`dev.openrental.leasing.inquiry`: an inquiry, a question about a listing."
+    },
+    {
+      "name": "Tour Request",
+      "description": "`dev.openrental.leasing.tour_request`: a request to tour a rental unit, followed until the tour is confirmed, canceled or completed."
+    }
+  ],
+  "paths": {
+    "/application-sessions": {
+      "post": {
+        "operationId": "create_application_session",
+        "summary": "Create Application Session",
+        "description": "Create a draft rental application for one listing. A create refused for business reasons (for example `listing_unavailable`) returns `200` with a UCP `error_response` and no session.",
+        "tags": [
+          "Application Session"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ucp_agent"
+          },
+          {
+            "$ref": "#/components/parameters/idempotency_key"
+          },
+          {
+            "$ref": "#/components/parameters/request_id"
+          },
+          {
+            "$ref": "#/components/parameters/content_type"
+          },
+          {
+            "$ref": "#/components/parameters/content_digest"
+          },
+          {
+            "$ref": "#/components/parameters/signature_input"
+          },
+          {
+            "$ref": "#/components/parameters/signature"
+          },
+          {
+            "$ref": "#/components/parameters/accept"
+          },
+          {
+            "$ref": "#/components/parameters/accept_language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/application_session"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A business outcome where no session was created (`error_response`).",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/request_id"
+              },
+              "Content-Digest": {
+                "$ref": "#/components/headers/content_digest"
+              },
+              "Signature-Input": {
+                "$ref": "#/components/headers/signature_input"
+              },
+              "Signature": {
+                "$ref": "#/components/headers/signature"
+              },
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/idempotent_replayed"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/application_session_response"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Application session created.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/request_id"
+              },
+              "Content-Digest": {
+                "$ref": "#/components/headers/content_digest"
+              },
+              "Signature-Input": {
+                "$ref": "#/components/headers/signature_input"
+              },
+              "Signature": {
+                "$ref": "#/components/headers/signature"
+              },
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/idempotent_replayed"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/application_session_response"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/idempotency_conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/content_too_large"
+          },
+          "422": {
+            "$ref": "#/components/responses/unprocessable_content"
+          },
+          "424": {
+            "$ref": "#/components/responses/failed_dependency"
+          },
+          "429": {
+            "$ref": "#/components/responses/too_many_requests"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      }
+    },
+    "/application-sessions/{id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/application_session_id_path"
+        }
+      ],
+      "get": {
+        "operationId": "get_application_session",
+        "summary": "Get Application Session",
+        "description": "Get the current-state snapshot of an application session. An unknown session, or one another Agent created, returns `200` with a UCP `error_response` and code `not_found`. An open session whose listing has become unavailable is returned `canceled` with a `listing_unavailable` message.",
+        "tags": [
+          "Application Session"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ucp_agent"
+          },
+          {
+            "$ref": "#/components/parameters/request_id"
+          },
+          {
+            "$ref": "#/components/parameters/signature_input"
+          },
+          {
+            "$ref": "#/components/parameters/signature"
+          },
+          {
+            "$ref": "#/components/parameters/accept"
+          },
+          {
+            "$ref": "#/components/parameters/accept_language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Application session retrieved, or a business outcome message.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/request_id"
+              },
+              "Content-Digest": {
+                "$ref": "#/components/headers/content_digest"
+              },
+              "Signature-Input": {
+                "$ref": "#/components/headers/signature_input"
+              },
+              "Signature": {
+                "$ref": "#/components/headers/signature"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/application_session_response"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/unprocessable_content"
+          },
+          "424": {
+            "$ref": "#/components/responses/failed_dependency"
+          },
+          "429": {
+            "$ref": "#/components/responses/too_many_requests"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      },
+      "put": {
+        "operationId": "update_application_session",
+        "summary": "Update Application Session",
+        "description": "Update Application Session is a full replacement operation: the Agent sends every field it intends to keep, and anything left out is cleared. `listing` and `tour_request_id` are create-only: sent on an update they are ignored with a `field_ignored` info message. Only an `incomplete` or `ready_for_complete` session can be updated; any other status, `requires_escalation` and `complete_in_progress` included, returns `409 invalid_state`. When the listing has become unavailable, the update is not applied and the response is the session as `canceled` with a `listing_unavailable` message.",
+        "tags": [
+          "Application Session"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ucp_agent"
+          },
+          {
+            "$ref": "#/components/parameters/idempotency_key"
+          },
+          {
+            "$ref": "#/components/parameters/request_id"
+          },
+          {
+            "$ref": "#/components/parameters/content_type"
+          },
+          {
+            "$ref": "#/components/parameters/content_digest"
+          },
+          {
+            "$ref": "#/components/parameters/signature_input"
+          },
+          {
+            "$ref": "#/components/parameters/signature"
+          },
+          {
+            "$ref": "#/components/parameters/accept"
+          },
+          {
+            "$ref": "#/components/parameters/accept_language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/application_session"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Current session state after the update, whether or not every field was accepted.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/request_id"
+              },
+              "Content-Digest": {
+                "$ref": "#/components/headers/content_digest"
+              },
+              "Signature-Input": {
+                "$ref": "#/components/headers/signature_input"
+              },
+              "Signature": {
+                "$ref": "#/components/headers/signature"
+              },
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/idempotent_replayed"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/application_session_response"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/content_too_large"
+          },
+          "422": {
+            "$ref": "#/components/responses/unprocessable_content"
+          },
+          "424": {
+            "$ref": "#/components/responses/failed_dependency"
+          },
+          "429": {
+            "$ref": "#/components/responses/too_many_requests"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      }
+    },
+    "/application-sessions/{id}/complete": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/application_session_id_path"
+        }
+      ],
+      "post": {
+        "operationId": "complete_application_session",
+        "summary": "Complete Application Session",
+        "description": "Submit the rental application to the landlord. The request has no body. On success the session is `completed` and carries the `application` confirmation, or `complete_in_progress` while the Provider processes it; a `complete_in_progress` session later becomes `completed` or `requires_escalation`. When only the Renter can take the next step, which the session announced as a `warning` before Complete, the session is `requires_escalation` with a `continue_url`, and it becomes `completed` when the Renter finishes there. When the listing has become unavailable, the session is `canceled` with a `listing_unavailable` message. Completing a `complete_in_progress`, `requires_escalation` or `completed` session returns `200` with the session unchanged, so a resend after a lost response never submits twice. Completing an `incomplete` or `canceled` session returns `409 invalid_state`.",
+        "tags": [
+          "Application Session"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ucp_agent"
+          },
+          {
+            "$ref": "#/components/parameters/idempotency_key"
+          },
+          {
+            "$ref": "#/components/parameters/request_id"
+          },
+          {
+            "$ref": "#/components/parameters/signature_input"
+          },
+          {
+            "$ref": "#/components/parameters/signature"
+          },
+          {
+            "$ref": "#/components/parameters/accept"
+          },
+          {
+            "$ref": "#/components/parameters/accept_language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Session after the complete attempt, or unchanged when Complete already moved it.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/request_id"
+              },
+              "Content-Digest": {
+                "$ref": "#/components/headers/content_digest"
+              },
+              "Signature-Input": {
+                "$ref": "#/components/headers/signature_input"
+              },
+              "Signature": {
+                "$ref": "#/components/headers/signature"
+              },
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/idempotent_replayed"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/application_session_response"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/conflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/unprocessable_content"
+          },
+          "424": {
+            "$ref": "#/components/responses/failed_dependency"
+          },
+          "429": {
+            "$ref": "#/components/responses/too_many_requests"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      }
+    },
+    "/application-sessions/{id}/cancel": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/application_session_id_path"
+        }
+      ],
+      "post": {
+        "operationId": "cancel_application_session",
+        "summary": "Cancel Application Session",
+        "description": "Abandon a session that has not been completed. The request has no body. Canceling a `canceled` session returns `200` with the session unchanged. Canceling a `complete_in_progress` or `completed` session returns `409 invalid_state`.",
+        "tags": [
+          "Application Session"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ucp_agent"
+          },
+          {
+            "$ref": "#/components/parameters/idempotency_key"
+          },
+          {
+            "$ref": "#/components/parameters/request_id"
+          },
+          {
+            "$ref": "#/components/parameters/signature_input"
+          },
+          {
+            "$ref": "#/components/parameters/signature"
+          },
+          {
+            "$ref": "#/components/parameters/accept"
+          },
+          {
+            "$ref": "#/components/parameters/accept_language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Session canceled, or already canceled and unchanged.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/request_id"
+              },
+              "Content-Digest": {
+                "$ref": "#/components/headers/content_digest"
+              },
+              "Signature-Input": {
+                "$ref": "#/components/headers/signature_input"
+              },
+              "Signature": {
+                "$ref": "#/components/headers/signature"
+              },
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/idempotent_replayed"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/application_session_response"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/conflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/unprocessable_content"
+          },
+          "424": {
+            "$ref": "#/components/responses/failed_dependency"
+          },
+          "429": {
+            "$ref": "#/components/responses/too_many_requests"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      }
+    },
+    "/applications/{id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/application_id_path"
+        }
+      ],
+      "get": {
+        "operationId": "get_application",
+        "summary": "Get Application",
+        "description": "Get the current-state snapshot of an application. The Provider verifies that the requesting Agent created the session that produced it; otherwise it returns `200` with a UCP `error_response` and code `not_found`.",
+        "tags": [
+          "Application"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ucp_agent"
+          },
+          {
+            "$ref": "#/components/parameters/request_id"
+          },
+          {
+            "$ref": "#/components/parameters/signature_input"
+          },
+          {
+            "$ref": "#/components/parameters/signature"
+          },
+          {
+            "$ref": "#/components/parameters/accept"
+          },
+          {
+            "$ref": "#/components/parameters/accept_language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Application retrieved, or a business outcome message.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/request_id"
+              },
+              "Content-Digest": {
+                "$ref": "#/components/headers/content_digest"
+              },
+              "Signature-Input": {
+                "$ref": "#/components/headers/signature_input"
+              },
+              "Signature": {
+                "$ref": "#/components/headers/signature"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/application_response"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/unprocessable_content"
+          },
+          "424": {
+            "$ref": "#/components/responses/failed_dependency"
+          },
+          "429": {
+            "$ref": "#/components/responses/too_many_requests"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      }
+    },
+    "/applications/{id}/withdraw": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/application_id_path"
+        }
+      ],
+      "post": {
+        "operationId": "withdraw_application",
+        "summary": "Withdraw Application",
+        "description": "Withdraw an application on the Renter's behalf. The request has no body. Accepted from `submitted`, `under_review`, `approved` and `declined`; `withdrawn` is final. Withdrawing a `withdrawn` application returns it unchanged and sends no event.",
+        "tags": [
+          "Application"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ucp_agent"
+          },
+          {
+            "$ref": "#/components/parameters/idempotency_key"
+          },
+          {
+            "$ref": "#/components/parameters/request_id"
+          },
+          {
+            "$ref": "#/components/parameters/signature_input"
+          },
+          {
+            "$ref": "#/components/parameters/signature"
+          },
+          {
+            "$ref": "#/components/parameters/accept"
+          },
+          {
+            "$ref": "#/components/parameters/accept_language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Application withdrawn, or already withdrawn and unchanged.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/request_id"
+              },
+              "Content-Digest": {
+                "$ref": "#/components/headers/content_digest"
+              },
+              "Signature-Input": {
+                "$ref": "#/components/headers/signature_input"
+              },
+              "Signature": {
+                "$ref": "#/components/headers/signature"
+              },
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/idempotent_replayed"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/application_response"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/idempotency_conflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/unprocessable_content"
+          },
+          "424": {
+            "$ref": "#/components/responses/failed_dependency"
+          },
+          "429": {
+            "$ref": "#/components/responses/too_many_requests"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      }
+    },
+    "/applications/{id}/conversation": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/application_id_path"
+        }
+      ],
+      "post": {
+        "operationId": "create_application_conversation_entry",
+        "summary": "Add Application Conversation Entry",
+        "description": "Add a Renter entry to the application's conversation. Requires the `dev.openrental.leasing.conversation` extension to be active on applications; otherwise the Provider returns `200` with a UCP `error_response` and code `capabilities_incompatible`. A `withdrawn` application returns `409 invalid_state`.",
+        "tags": [
+          "Application"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ucp_agent"
+          },
+          {
+            "$ref": "#/components/parameters/idempotency_key"
+          },
+          {
+            "$ref": "#/components/parameters/request_id"
+          },
+          {
+            "$ref": "#/components/parameters/content_type"
+          },
+          {
+            "$ref": "#/components/parameters/content_digest"
+          },
+          {
+            "$ref": "#/components/parameters/signature_input"
+          },
+          {
+            "$ref": "#/components/parameters/signature"
+          },
+          {
+            "$ref": "#/components/parameters/accept"
+          },
+          {
+            "$ref": "#/components/parameters/accept_language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/conversation_entry_request"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Business outcome where no entry was added (`error_response`), such as `capabilities_incompatible`.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/request_id"
+              },
+              "Content-Digest": {
+                "$ref": "#/components/headers/content_digest"
+              },
+              "Signature-Input": {
+                "$ref": "#/components/headers/signature_input"
+              },
+              "Signature": {
+                "$ref": "#/components/headers/signature"
+              },
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/idempotent_replayed"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/application_response"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Entry added; the whole application is returned.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/request_id"
+              },
+              "Content-Digest": {
+                "$ref": "#/components/headers/content_digest"
+              },
+              "Signature-Input": {
+                "$ref": "#/components/headers/signature_input"
+              },
+              "Signature": {
+                "$ref": "#/components/headers/signature"
+              },
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/idempotent_replayed"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/application_response"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/content_too_large"
+          },
+          "422": {
+            "$ref": "#/components/responses/unprocessable_content"
+          },
+          "424": {
+            "$ref": "#/components/responses/failed_dependency"
+          },
+          "429": {
+            "$ref": "#/components/responses/too_many_requests"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      }
+    },
+    "/inquiries": {
+      "post": {
+        "operationId": "create_inquiry",
+        "summary": "Create Inquiry",
+        "description": "Send an inquiry about the listing. `renter` must carry `first_name` and an `email` or `phone_number` whose channel `consent.contact` allows. A create refused for business reasons returns `200` with a UCP `error_response` and no inquiry: for example `listing_unavailable`, or `request_refused` when the Provider will not pass the request on to the landlord.",
+        "tags": [
+          "Inquiry"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ucp_agent"
+          },
+          {
+            "$ref": "#/components/parameters/idempotency_key"
+          },
+          {
+            "$ref": "#/components/parameters/request_id"
+          },
+          {
+            "$ref": "#/components/parameters/content_type"
+          },
+          {
+            "$ref": "#/components/parameters/content_digest"
+          },
+          {
+            "$ref": "#/components/parameters/signature_input"
+          },
+          {
+            "$ref": "#/components/parameters/signature"
+          },
+          {
+            "$ref": "#/components/parameters/accept"
+          },
+          {
+            "$ref": "#/components/parameters/accept_language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/inquiry"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A business outcome where no inquiry was created (`error_response`).",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/request_id"
+              },
+              "Content-Digest": {
+                "$ref": "#/components/headers/content_digest"
+              },
+              "Signature-Input": {
+                "$ref": "#/components/headers/signature_input"
+              },
+              "Signature": {
+                "$ref": "#/components/headers/signature"
+              },
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/idempotent_replayed"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inquiry_response"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Inquiry created.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/request_id"
+              },
+              "Content-Digest": {
+                "$ref": "#/components/headers/content_digest"
+              },
+              "Signature-Input": {
+                "$ref": "#/components/headers/signature_input"
+              },
+              "Signature": {
+                "$ref": "#/components/headers/signature"
+              },
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/idempotent_replayed"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inquiry_response"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/idempotency_conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/content_too_large"
+          },
+          "422": {
+            "$ref": "#/components/responses/unprocessable_content"
+          },
+          "424": {
+            "$ref": "#/components/responses/failed_dependency"
+          },
+          "429": {
+            "$ref": "#/components/responses/too_many_requests"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      }
+    },
+    "/inquiries/{id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/inquiry_id_path"
+        }
+      ],
+      "get": {
+        "operationId": "get_inquiry",
+        "summary": "Get Inquiry",
+        "description": "Get the current-state snapshot of an inquiry. An unknown inquiry, or one another Agent created, returns `200` with a UCP `error_response` and code `not_found`.",
+        "tags": [
+          "Inquiry"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ucp_agent"
+          },
+          {
+            "$ref": "#/components/parameters/request_id"
+          },
+          {
+            "$ref": "#/components/parameters/signature_input"
+          },
+          {
+            "$ref": "#/components/parameters/signature"
+          },
+          {
+            "$ref": "#/components/parameters/accept"
+          },
+          {
+            "$ref": "#/components/parameters/accept_language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inquiry retrieved, or a business outcome message.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/request_id"
+              },
+              "Content-Digest": {
+                "$ref": "#/components/headers/content_digest"
+              },
+              "Signature-Input": {
+                "$ref": "#/components/headers/signature_input"
+              },
+              "Signature": {
+                "$ref": "#/components/headers/signature"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inquiry_response"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/unprocessable_content"
+          },
+          "424": {
+            "$ref": "#/components/responses/failed_dependency"
+          },
+          "429": {
+            "$ref": "#/components/responses/too_many_requests"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      }
+    },
+    "/inquiries/{id}/conversation": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/inquiry_id_path"
+        }
+      ],
+      "post": {
+        "operationId": "create_inquiry_conversation_entry",
+        "summary": "Add Inquiry Conversation Entry",
+        "description": "Add a Renter entry to the inquiry's conversation. Requires the `dev.openrental.leasing.conversation` extension to be active on inquiries; otherwise the Provider returns `200` with a UCP `error_response` and code `capabilities_incompatible`.",
+        "tags": [
+          "Inquiry"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ucp_agent"
+          },
+          {
+            "$ref": "#/components/parameters/idempotency_key"
+          },
+          {
+            "$ref": "#/components/parameters/request_id"
+          },
+          {
+            "$ref": "#/components/parameters/content_type"
+          },
+          {
+            "$ref": "#/components/parameters/content_digest"
+          },
+          {
+            "$ref": "#/components/parameters/signature_input"
+          },
+          {
+            "$ref": "#/components/parameters/signature"
+          },
+          {
+            "$ref": "#/components/parameters/accept"
+          },
+          {
+            "$ref": "#/components/parameters/accept_language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/conversation_entry_request"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Business outcome where no entry was added (`error_response`), such as `capabilities_incompatible`.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/request_id"
+              },
+              "Content-Digest": {
+                "$ref": "#/components/headers/content_digest"
+              },
+              "Signature-Input": {
+                "$ref": "#/components/headers/signature_input"
+              },
+              "Signature": {
+                "$ref": "#/components/headers/signature"
+              },
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/idempotent_replayed"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inquiry_response"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Entry added; the whole inquiry is returned.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/request_id"
+              },
+              "Content-Digest": {
+                "$ref": "#/components/headers/content_digest"
+              },
+              "Signature-Input": {
+                "$ref": "#/components/headers/signature_input"
+              },
+              "Signature": {
+                "$ref": "#/components/headers/signature"
+              },
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/idempotent_replayed"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inquiry_response"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/idempotency_conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/content_too_large"
+          },
+          "422": {
+            "$ref": "#/components/responses/unprocessable_content"
+          },
+          "424": {
+            "$ref": "#/components/responses/failed_dependency"
+          },
+          "429": {
+            "$ref": "#/components/responses/too_many_requests"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      }
+    },
+    "/tour-requests": {
+      "post": {
+        "operationId": "create_tour_request",
+        "summary": "Create Tour Request",
+        "description": "Request a tour of the listed unit. The create returns the tour request as `requested`, or as `confirmed` when the Tour Booking extension is active and the Provider books a slot inside the Renter's windows at once. `renter` must carry `first_name` and an `email` or `phone_number` whose channel `consent.contact` allows. A create refused for business reasons returns `200` with a UCP `error_response` and no tour request: for example `listing_unavailable`, or `request_refused` when the Provider will not pass the request on to the landlord.",
+        "tags": [
+          "Tour Request"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ucp_agent"
+          },
+          {
+            "$ref": "#/components/parameters/idempotency_key"
+          },
+          {
+            "$ref": "#/components/parameters/request_id"
+          },
+          {
+            "$ref": "#/components/parameters/content_type"
+          },
+          {
+            "$ref": "#/components/parameters/content_digest"
+          },
+          {
+            "$ref": "#/components/parameters/signature_input"
+          },
+          {
+            "$ref": "#/components/parameters/signature"
+          },
+          {
+            "$ref": "#/components/parameters/accept"
+          },
+          {
+            "$ref": "#/components/parameters/accept_language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/tour_request"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A business outcome where no tour request was created (`error_response`).",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/request_id"
+              },
+              "Content-Digest": {
+                "$ref": "#/components/headers/content_digest"
+              },
+              "Signature-Input": {
+                "$ref": "#/components/headers/signature_input"
+              },
+              "Signature": {
+                "$ref": "#/components/headers/signature"
+              },
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/idempotent_replayed"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/tour_request_response"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Tour request created: `requested`, or `confirmed` under Tour Booking.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/request_id"
+              },
+              "Content-Digest": {
+                "$ref": "#/components/headers/content_digest"
+              },
+              "Signature-Input": {
+                "$ref": "#/components/headers/signature_input"
+              },
+              "Signature": {
+                "$ref": "#/components/headers/signature"
+              },
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/idempotent_replayed"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/tour_request_response"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/idempotency_conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/content_too_large"
+          },
+          "422": {
+            "$ref": "#/components/responses/unprocessable_content"
+          },
+          "424": {
+            "$ref": "#/components/responses/failed_dependency"
+          },
+          "429": {
+            "$ref": "#/components/responses/too_many_requests"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      }
+    },
+    "/tour-requests/{id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/tour_request_id_path"
+        }
+      ],
+      "get": {
+        "operationId": "get_tour_request",
+        "summary": "Get Tour Request",
+        "description": "Get the current-state snapshot of a tour request. An unknown tour request, or one another Agent created, returns `200` with a UCP `error_response` and code `not_found`.",
+        "tags": [
+          "Tour Request"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ucp_agent"
+          },
+          {
+            "$ref": "#/components/parameters/request_id"
+          },
+          {
+            "$ref": "#/components/parameters/signature_input"
+          },
+          {
+            "$ref": "#/components/parameters/signature"
+          },
+          {
+            "$ref": "#/components/parameters/accept"
+          },
+          {
+            "$ref": "#/components/parameters/accept_language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tour request retrieved, or a business outcome message.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/request_id"
+              },
+              "Content-Digest": {
+                "$ref": "#/components/headers/content_digest"
+              },
+              "Signature-Input": {
+                "$ref": "#/components/headers/signature_input"
+              },
+              "Signature": {
+                "$ref": "#/components/headers/signature"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/tour_request_response"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/unprocessable_content"
+          },
+          "424": {
+            "$ref": "#/components/responses/failed_dependency"
+          },
+          "429": {
+            "$ref": "#/components/responses/too_many_requests"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      }
+    },
+    "/tour-requests/{id}/conversation": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/tour_request_id_path"
+        }
+      ],
+      "post": {
+        "operationId": "create_tour_request_conversation_entry",
+        "summary": "Add Tour Request Conversation Entry",
+        "description": "Add a Renter entry to the tour request's conversation. Requires the `dev.openrental.leasing.conversation` extension to be active on tour requests; otherwise the Provider returns `200` with a UCP `error_response` and code `capabilities_incompatible`. A `canceled` or `completed` tour request returns `409 invalid_state`.",
+        "tags": [
+          "Tour Request"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ucp_agent"
+          },
+          {
+            "$ref": "#/components/parameters/idempotency_key"
+          },
+          {
+            "$ref": "#/components/parameters/request_id"
+          },
+          {
+            "$ref": "#/components/parameters/content_type"
+          },
+          {
+            "$ref": "#/components/parameters/content_digest"
+          },
+          {
+            "$ref": "#/components/parameters/signature_input"
+          },
+          {
+            "$ref": "#/components/parameters/signature"
+          },
+          {
+            "$ref": "#/components/parameters/accept"
+          },
+          {
+            "$ref": "#/components/parameters/accept_language"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/conversation_entry_request"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Business outcome where no entry was added (`error_response`), such as `capabilities_incompatible`.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/request_id"
+              },
+              "Content-Digest": {
+                "$ref": "#/components/headers/content_digest"
+              },
+              "Signature-Input": {
+                "$ref": "#/components/headers/signature_input"
+              },
+              "Signature": {
+                "$ref": "#/components/headers/signature"
+              },
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/idempotent_replayed"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/tour_request_response"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Entry added; the whole tour request is returned.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/request_id"
+              },
+              "Content-Digest": {
+                "$ref": "#/components/headers/content_digest"
+              },
+              "Signature-Input": {
+                "$ref": "#/components/headers/signature_input"
+              },
+              "Signature": {
+                "$ref": "#/components/headers/signature"
+              },
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/idempotent_replayed"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/tour_request_response"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad_request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/content_too_large"
+          },
+          "422": {
+            "$ref": "#/components/responses/unprocessable_content"
+          },
+          "424": {
+            "$ref": "#/components/responses/failed_dependency"
+          },
+          "429": {
+            "$ref": "#/components/responses/too_many_requests"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service_unavailable"
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {
+    "applicationEvent": {
+      "post": {
+        "operationId": "application_event_webhook",
+        "summary": "Application Event Webhook",
+        "description": "The Provider sends the full application with its `ucp` envelope (a current-state snapshot, never a delta) to the `webhook_url` in the Agent profile's `dev.openrental.leasing.application` capability `config` when it is created, on every status change, and on every landlord conversation entry. Event identity and time are the `Webhook-Id` and `Webhook-Timestamp` headers. Webhooks MUST be signed.",
+        "tags": [
+          "Application"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ucp_agent"
+          },
+          {
+            "$ref": "#/components/parameters/webhook_id"
+          },
+          {
+            "$ref": "#/components/parameters/webhook_timestamp"
+          },
+          {
+            "$ref": "#/components/parameters/content_type"
+          },
+          {
+            "$ref": "#/components/parameters/content_digest"
+          },
+          {
+            "$ref": "#/components/parameters/webhook_signature_input"
+          },
+          {
+            "$ref": "#/components/parameters/signature"
+          },
+          {
+            "$ref": "#/components/parameters/webhook_request_id"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/application"
+              }
+            }
+          }
+        },
+        "responses": {
+          "401": {
+            "description": "The signature did not verify. The Provider retries, because the cause can be key rotation or clock skew."
+          },
+          "404": {
+            "description": "The resource is not one the Agent created at this Provider. The Provider MUST NOT retry."
+          },
+          "2XX": {
+            "description": "Any `2xx` status acknowledges the event. The body is optional and MAY carry the `ucp` envelope.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/webhook_ack"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Any other status: the Provider retries with backoff under the same `Webhook-Id`, until 72 hours after the first attempt."
+          }
+        }
+      }
+    },
+    "inquiryEvent": {
+      "post": {
+        "operationId": "inquiry_event_webhook",
+        "summary": "Inquiry Event Webhook",
+        "description": "The Provider sends the full inquiry with its `ucp` envelope (a current-state snapshot, never a delta) to the `webhook_url` in the Agent profile's `dev.openrental.leasing.inquiry` capability `config` on every landlord conversation entry, only when the conversation extension is active on inquiries. Event identity and time are the `Webhook-Id` and `Webhook-Timestamp` headers. Webhooks MUST be signed.",
+        "tags": [
+          "Inquiry"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ucp_agent"
+          },
+          {
+            "$ref": "#/components/parameters/webhook_id"
+          },
+          {
+            "$ref": "#/components/parameters/webhook_timestamp"
+          },
+          {
+            "$ref": "#/components/parameters/content_type"
+          },
+          {
+            "$ref": "#/components/parameters/content_digest"
+          },
+          {
+            "$ref": "#/components/parameters/webhook_signature_input"
+          },
+          {
+            "$ref": "#/components/parameters/signature"
+          },
+          {
+            "$ref": "#/components/parameters/webhook_request_id"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/inquiry"
+              }
+            }
+          }
+        },
+        "responses": {
+          "401": {
+            "description": "The signature did not verify. The Provider retries, because the cause can be key rotation or clock skew."
+          },
+          "404": {
+            "description": "The resource is not one the Agent created at this Provider. The Provider MUST NOT retry."
+          },
+          "2XX": {
+            "description": "Any `2xx` status acknowledges the event. The body is optional and MAY carry the `ucp` envelope.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/webhook_ack"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Any other status: the Provider retries with backoff under the same `Webhook-Id`, until 72 hours after the first attempt."
+          }
+        }
+      }
+    },
+    "tourRequestEvent": {
+      "post": {
+        "operationId": "tour_request_event_webhook",
+        "summary": "Tour Request Event Webhook",
+        "description": "The Provider sends the full tour request with its `ucp` envelope (a current-state snapshot, never a delta) to the `webhook_url` in the Agent profile's `dev.openrental.leasing.tour_request` capability `config` when it creates a tour request for an applicant, on every status change, on every change of `slot`, and on every landlord conversation entry. Event identity and time are the `Webhook-Id` and `Webhook-Timestamp` headers. Webhooks MUST be signed.",
+        "tags": [
+          "Tour Request"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ucp_agent"
+          },
+          {
+            "$ref": "#/components/parameters/webhook_id"
+          },
+          {
+            "$ref": "#/components/parameters/webhook_timestamp"
+          },
+          {
+            "$ref": "#/components/parameters/content_type"
+          },
+          {
+            "$ref": "#/components/parameters/content_digest"
+          },
+          {
+            "$ref": "#/components/parameters/webhook_signature_input"
+          },
+          {
+            "$ref": "#/components/parameters/signature"
+          },
+          {
+            "$ref": "#/components/parameters/webhook_request_id"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/tour_request"
+              }
+            }
+          }
+        },
+        "responses": {
+          "401": {
+            "description": "The signature did not verify. The Provider retries, because the cause can be key rotation or clock skew."
+          },
+          "404": {
+            "description": "The resource is not one the Agent created at this Provider. The Provider MUST NOT retry."
+          },
+          "2XX": {
+            "description": "Any `2xx` status acknowledges the event. The body is optional and MAY carry the `ucp` envelope.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/webhook_ack"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Any other status: the Provider retries with backoff under the same `Webhook-Id`, until 72 hours after the first attempt."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "application_session_id_path": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "The application session ID the Provider returned.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "application_id_path": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "The application ID the Provider returned.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "inquiry_id_path": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "The inquiry ID the Provider returned.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "tour_request_id_path": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "The tour request ID the Provider returned.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "ucp_agent": {
+        "name": "UCP-Agent",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "description": "The sender's profile URL in RFC 8941 Dictionary syntax. On requests it names the Agent profile; on webhooks it names the Provider profile. Format: `profile=\"https://agent.example/.well-known/ucp\"`.",
+        "example": "profile=\"https://agent.example/.well-known/ucp\""
+      },
+      "idempotency_key": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "description": "Required on every POST and PUT. A unique key with at least 128 bits of entropy, such as a UUID v4, and at most 255 characters. The Provider stores it with the result for at least 24 hours (48 recommended) and matches duplicates by the SHA-256 of the raw body. A missing key, or one longer than 255 characters, is refused with `400 invalid_request` (OpenRental addition).",
+        "example": "3f8c2a91-6d4e-4b7a-9c15-0e2f7a8b4d63"
+      },
+      "request_id": {
+        "name": "Request-Id",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "description": "Traces the request across systems. The Provider echoes it in the response.",
+        "example": "b1e7f0c2-4a9d-4f3e-8c6b-2d5a9e1f7c40"
+      },
+      "content_type": {
+        "name": "Content-Type",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "const": "application/json"
+        },
+        "description": "Media type of the request body. Required when the request has a body."
+      },
+      "content_digest": {
+        "name": "Content-Digest",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "description": "SHA-256 digest of the raw body bytes per RFC 9530. Required when the request has a body. Format: `sha-256=:<base64-digest>:`."
+      },
+      "signature_input": {
+        "name": "Signature-Input",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "description": "RFC 9421 Signature-Input. Covers `@method`, `@authority`, `@path`, `@query` when present, `ucp-agent`, `idempotency-key` on POST and PUT, and `content-digest` and `content-type` when a body is present. Carries `created` (Unix seconds, within 300 seconds of the Provider's clock) and `keyid`; no `alg` parameter."
+      },
+      "signature": {
+        "name": "Signature",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "description": "RFC 9421 signature value made with a key from the sender's profile `keys`. Format: `sig1=:<base64-signature>:`."
+      },
+      "accept": {
+        "name": "Accept",
+        "in": "header",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "description": "Content negotiation. The only defined representation is `application/json`."
+      },
+      "accept_language": {
+        "name": "Accept-Language",
+        "in": "header",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "description": "Preferred languages for human-readable content. `context.language` overrides it when present."
+      },
+      "webhook_id": {
+        "name": "Webhook-Id",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "description": "Unique event identifier, stable across retries of the same event. Agents deduplicate by it."
+      },
+      "webhook_timestamp": {
+        "name": "Webhook-Timestamp",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "integer"
+        },
+        "description": "Event occurrence time in Unix seconds."
+      },
+      "webhook_signature_input": {
+        "name": "Signature-Input",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "description": "RFC 9421 Signature-Input. Covers `@method`, `@authority`, `@path`, `ucp-agent`, `webhook-id`, `webhook-timestamp`, `content-digest` and `content-type`. Carries `created` (Unix seconds, signed again on every delivery attempt; the Agent refuses one more than 300 seconds from its clock) and `keyid`, which names a key in the Provider profile."
+      },
+      "webhook_request_id": {
+        "name": "Request-Id",
+        "in": "header",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "description": "Recommended. Identifies this delivery attempt for tracing; a retry carries a new value.",
+        "example": "9e8d7c6b-5a49-4382-a716-0f1e2d3c4b5a"
+      }
+    },
+    "headers": {
+      "request_id": {
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "description": "The `Request-Id` of the request, echoed."
+      },
+      "content_digest": {
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "description": "SHA-256 digest of the raw response body per RFC 9530. Required when the response is signed. Format: `sha-256=:<base64-digest>:`."
+      },
+      "signature_input": {
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "description": "RFC 9421 Signature-Input for the response. Covers `@status`, `content-digest` and `content-type`."
+      },
+      "signature": {
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "description": "RFC 9421 response signature made with a key from the Provider profile. Format: `sig1=:<base64-signature>:`."
+      },
+      "idempotent_replayed": {
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "true"
+          ]
+        },
+        "description": "OpenRental addition. Present with `true` when the response is the stored result of an earlier request with the same `Idempotency-Key` and body."
+      },
+      "retry_after": {
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "description": "Seconds to wait before retrying."
+      },
+      "www_authenticate": {
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "description": "Authentication scheme for the protected resource, for example `Signature realm=\"ucp\"`."
+      }
+    },
+    "responses": {
+      "bad_request": {
+        "description": "`invalid_request` (OpenRental addition: unknown field in a closed object, wrong type, a missing or invalid `consent` on a create or update, or a missing or too long `Idempotency-Key`), `invalid_profile_url`, `digest_mismatch` or `algorithm_unsupported`.",
+        "headers": {
+          "Request-Id": {
+            "$ref": "#/components/headers/request_id"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      },
+      "unauthorized": {
+        "description": "`signature_missing`, `signature_invalid` (including a `created` absent or more than 300 seconds from the Provider's clock) or `key_not_found`.",
+        "headers": {
+          "Request-Id": {
+            "$ref": "#/components/headers/request_id"
+          },
+          "WWW-Authenticate": {
+            "$ref": "#/components/headers/www_authenticate"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      },
+      "forbidden": {
+        "description": "`profile_not_trusted`: the Provider does not accept requests from this Agent profile.",
+        "headers": {
+          "Request-Id": {
+            "$ref": "#/components/headers/request_id"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      },
+      "conflict": {
+        "description": "`idempotency_conflict` (OpenRental addition; same key, different body), `idempotency_in_progress` (OpenRental addition; with `Retry-After`) or `invalid_state` (OpenRental addition; the resource's status does not allow the operation, which was not performed).",
+        "headers": {
+          "Request-Id": {
+            "$ref": "#/components/headers/request_id"
+          },
+          "Retry-After": {
+            "$ref": "#/components/headers/retry_after"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      },
+      "idempotency_conflict": {
+        "description": "`idempotency_conflict` (OpenRental addition; same key, different body) or `idempotency_in_progress` (OpenRental addition; with `Retry-After`). Used where no resource status can refuse the operation.",
+        "headers": {
+          "Request-Id": {
+            "$ref": "#/components/headers/request_id"
+          },
+          "Retry-After": {
+            "$ref": "#/components/headers/retry_after"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      },
+      "content_too_large": {
+        "description": "`body_too_large` (OpenRental addition): the body is over 64 KiB.",
+        "headers": {
+          "Request-Id": {
+            "$ref": "#/components/headers/request_id"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      },
+      "unprocessable_content": {
+        "description": "`version_unsupported` or `profile_malformed`.",
+        "headers": {
+          "Request-Id": {
+            "$ref": "#/components/headers/request_id"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      },
+      "failed_dependency": {
+        "description": "`profile_unreachable`: the Agent profile could not be fetched.",
+        "headers": {
+          "Request-Id": {
+            "$ref": "#/components/headers/request_id"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      },
+      "too_many_requests": {
+        "description": "`rate_limited` (OpenRental addition).",
+        "headers": {
+          "Request-Id": {
+            "$ref": "#/components/headers/request_id"
+          },
+          "Retry-After": {
+            "$ref": "#/components/headers/retry_after"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      },
+      "internal_server_error": {
+        "description": "An unexpected condition on the Provider. Not stored under the `Idempotency-Key`.",
+        "headers": {
+          "Request-Id": {
+            "$ref": "#/components/headers/request_id"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      },
+      "service_unavailable": {
+        "description": "Idempotency storage failure, or temporary unavailability.",
+        "headers": {
+          "Request-Id": {
+            "$ref": "#/components/headers/request_id"
+          },
+          "Retry-After": {
+            "$ref": "#/components/headers/retry_after"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "application_session": {
+        "$ref": "https://openrental.dev/schemas/2026-12-01/application_session.json"
+      },
+      "application_session_response": {
+        "oneOf": [
+          {
+            "$ref": "https://openrental.dev/schemas/2026-12-01/application_session.json"
+          },
+          {
+            "$ref": "https://ucp.dev/2026-08-25/schemas/common/types/error_response.json"
+          }
+        ]
+      },
+      "application": {
+        "$ref": "https://openrental.dev/schemas/2026-12-01/application.json"
+      },
+      "application_response": {
+        "oneOf": [
+          {
+            "$ref": "https://openrental.dev/schemas/2026-12-01/application.json"
+          },
+          {
+            "$ref": "https://ucp.dev/2026-08-25/schemas/common/types/error_response.json"
+          }
+        ]
+      },
+      "inquiry": {
+        "$ref": "https://openrental.dev/schemas/2026-12-01/inquiry.json"
+      },
+      "inquiry_response": {
+        "oneOf": [
+          {
+            "$ref": "https://openrental.dev/schemas/2026-12-01/inquiry.json"
+          },
+          {
+            "$ref": "https://ucp.dev/2026-08-25/schemas/common/types/error_response.json"
+          }
+        ]
+      },
+      "tour_request": {
+        "$ref": "https://openrental.dev/schemas/2026-12-01/tour_request.json"
+      },
+      "tour_request_response": {
+        "oneOf": [
+          {
+            "$ref": "https://openrental.dev/schemas/2026-12-01/tour_request.json"
+          },
+          {
+            "$ref": "https://ucp.dev/2026-08-25/schemas/common/types/error_response.json"
+          }
+        ]
+      },
+      "conversation_entry_request": {
+        "$ref": "https://openrental.dev/schemas/2026-12-01/conversation_entry_request.json"
+      },
+      "error": {
+        "$ref": "https://openrental.dev/schemas/2026-12-01/error.json"
+      },
+      "ucp": {
+        "$ref": "https://ucp.dev/2026-08-25/schemas/ucp.json#/$defs/base"
+      },
+      "webhook_ack": {
+        "type": "object",
+        "required": [
+          "ucp"
+        ],
+        "properties": {
+          "ucp": {
+            "$ref": "#/components/schemas/ucp"
+          }
+        }
+      }
+    }
+  }
+}

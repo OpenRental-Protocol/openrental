@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openrental.dev/schemas/2026-12-01/household.json",
+  "name": "dev.openrental.leasing.household",
+  "version": "2026-12-01",
+  "title": "Household",
+  "description": "Who will live in the unit on a rental application: occupants by role, adult or minor, and pets.",
+  "requires": {
+    "protocol": {
+      "min": "2026-08-25"
+    },
+    "capabilities": {
+      "dev.openrental.leasing.application_session": {
+        "min": "2026-12-01"
+      }
+    }
+  },
+  "$defs": {
+    "dev.openrental.leasing.application_session": {
+      "allOf": [
+        {
+          "$ref": "https://openrental.dev/schemas/2026-12-01/application_session.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "occupants": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "$ref": "https://openrental.dev/schemas/2026-12-01/household.json#/$defs/occupant"
+              },
+              "ucp_request": {
+                "create": "optional",
+                "update": "optional"
+              },
+              "description": "Everyone who will live in the unit, plus any guarantor. When sent, exactly one entry is the primary: the Renter."
+            },
+            "occupant_count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "description": "Total number of people who will live in the unit, the Renter included.",
+              "ucp_request": {
+                "create": "optional",
+                "update": "optional"
+              }
+            },
+            "pets": {
+              "type": "array",
+              "maxItems": 10,
+              "items": {
+                "$ref": "https://openrental.dev/schemas/2026-12-01/household.json#/$defs/pet"
+              },
+              "ucp_request": {
+                "create": "optional",
+                "update": "optional"
+              },
+              "description": "Pets that will live in the unit. An empty array means no pets."
+            }
+          }
+        }
+      ]
+    },
+    "occupant": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Agent-generated, opaque, no personal data."
+        },
+        "role": {
+          "enum": [
+            "primary",
+            "co_applicant",
+            "occupant",
+            "guarantor"
+          ]
+        },
+        "age_group": {
+          "enum": [
+            "adult",
+            "minor"
+          ],
+          "description": "adult: 18 or older; minor: under 18. Used only for tenant screening, the lease and occupancy limits."
+        },
+        "first_name": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "last_name": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "age_group"
+      ],
+      "description": "One person who will live in the unit. Names and email only for co_applicant and guarantor. No ages, birth dates or relationships."
+    },
+    "pet": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Open vocabulary; well-known values: `dog`, `cat`, `bird`, `fish`, `small_animal`, `reptile`, `other`. Consumers MUST tolerate unknown values.",
+          "examples": [
+            "dog",
+            "cat",
+            "bird",
+            "fish",
+            "small_animal",
+            "reptile",
+            "other"
+          ]
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "default": 1
+        },
+        "size": {
+          "type": "string",
+          "description": "Open vocabulary; well-known values: `small`, `medium`, `large`. Consumers MUST tolerate unknown values.",
+          "examples": [
+            "small",
+            "medium",
+            "large"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 300
+        }
+      },
+      "required": [
+        "type"
+      ]
+    }
+  }
+}

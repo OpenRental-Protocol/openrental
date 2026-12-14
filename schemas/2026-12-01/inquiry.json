@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openrental.dev/schemas/2026-12-01/inquiry.json",
+  "name": "dev.openrental.leasing.inquiry",
+  "version": "2026-12-01",
+  "title": "Inquiry",
+  "description": "An inquiry: a question about a listing, sent to the provider.",
+  "requires": {
+    "protocol": {
+      "min": "2026-08-25"
+    }
+  },
+  "type": "object",
+  "required": [
+    "ucp",
+    "id",
+    "status",
+    "listing",
+    "renter",
+    "consent",
+    "message",
+    "created_at",
+    "updated_at",
+    "links"
+  ],
+  "properties": {
+    "ucp": {
+      "$ref": "https://ucp.dev/2026-08-25/schemas/ucp.json#/$defs/base",
+      "ucp_request": "omit"
+    },
+    "id": {
+      "type": "string",
+      "ucp_request": "omit"
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "$ref": "https://ucp.dev/2026-08-25/schemas/common/types/message.json"
+      },
+      "ucp_request": "omit"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "https://ucp.dev/2026-08-25/schemas/common/types/link.json"
+      },
+      "description": "Must include `terms_of_service` and `privacy_policy`.",
+      "ucp_request": "omit"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "ucp_request": "omit"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "ucp_request": "omit"
+    },
+    "listing": {
+      "$ref": "https://openrental.dev/schemas/2026-12-01/common.json#/$defs/listing",
+      "ucp_request": {
+        "create": "required"
+      }
+    },
+    "renter": {
+      "$ref": "https://openrental.dev/schemas/2026-12-01/common.json#/$defs/renter",
+      "required": [
+        "first_name"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "email"
+          ]
+        },
+        {
+          "required": [
+            "phone_number"
+          ]
+        }
+      ],
+      "description": "The Renter asking. `first_name` and an `email` or `phone_number` are required; the Provider also checks that `consent.contact` allows a channel for one of them.",
+      "ucp_request": {
+        "create": "required"
+      }
+    },
+    "consent": {
+      "$ref": "https://openrental.dev/schemas/2026-12-01/common.json#/$defs/consent",
+      "ucp_request": {
+        "create": "required"
+      }
+    },
+    "client_reference": {
+      "$ref": "https://openrental.dev/schemas/2026-12-01/common.json#/$defs/client_reference",
+      "ucp_request": {
+        "create": "optional"
+      }
+    },
+    "context": {
+      "$ref": "https://ucp.dev/2026-08-25/schemas/common/types/context.json",
+      "ucp_request": {
+        "create": "optional"
+      }
+    },
+    "signals": {
+      "$ref": "https://ucp.dev/2026-08-25/schemas/common/types/signals.json",
+      "ucp_request": {
+        "create": "optional"
+      }
+    },
+    "status": {
+      "enum": [
+        "sent",
+        "answered"
+      ],
+      "ucp_request": "omit"
+    },
+    "message": {
+      "$ref": "https://openrental.dev/schemas/2026-12-01/common.json#/$defs/message_text",
+      "ucp_request": {
+        "create": "required"
+      }
+    }
+  },
+  "$defs": {
+    "platform_schema": {
+      "type": "object",
+      "properties": {
+        "webhook_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL where the provider sends inquiry events. Required when the conversation extension is active on inquiries."
+        }
+      }
+    }
+  }
+}

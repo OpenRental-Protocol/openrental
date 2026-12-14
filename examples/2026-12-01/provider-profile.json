@@ -1,0 +1,142 @@
+{
+  "title": "Provider discovery profile",
+  "request": "GET https://www.example.com/.well-known/ucp",
+  "spec": {
+    "schema": "ucp:profile",
+    "def": "business_schema"
+  },
+  "body": {
+    "ucp": {
+      "version": "2026-08-25",
+      "services": {
+        "dev.openrental.leasing": [
+          {
+            "version": "2026-12-01",
+            "transport": "rest",
+            "endpoint": "https://api.example.com/openrental",
+            "spec": "https://openrental.dev/spec/2026-12-01/",
+            "schema": "https://openrental.dev/services/2026-12-01/leasing/rest.openapi.json"
+          }
+        ]
+      },
+      "capabilities": {
+        "dev.openrental.leasing.application_session": [
+          {
+            "version": "2026-12-01",
+            "spec": "https://openrental.dev/spec/2026-12-01/leasing/application-session/",
+            "schema": "https://openrental.dev/schemas/2026-12-01/application_session.json"
+          }
+        ],
+        "dev.openrental.leasing.application": [
+          {
+            "version": "2026-12-01",
+            "spec": "https://openrental.dev/spec/2026-12-01/leasing/application/",
+            "schema": "https://openrental.dev/schemas/2026-12-01/application.json"
+          }
+        ],
+        "dev.openrental.leasing.inquiry": [
+          {
+            "version": "2026-12-01",
+            "spec": "https://openrental.dev/spec/2026-12-01/leasing/inquiry/",
+            "schema": "https://openrental.dev/schemas/2026-12-01/inquiry.json"
+          }
+        ],
+        "dev.openrental.leasing.tour_request": [
+          {
+            "version": "2026-12-01",
+            "spec": "https://openrental.dev/spec/2026-12-01/leasing/tour-request/",
+            "schema": "https://openrental.dev/schemas/2026-12-01/tour_request.json"
+          }
+        ],
+        "dev.openrental.leasing.move": [
+          {
+            "version": "2026-12-01",
+            "spec": "https://openrental.dev/spec/2026-12-01/leasing/extensions/move/",
+            "schema": "https://openrental.dev/schemas/2026-12-01/move.json",
+            "extends": [
+              "dev.openrental.leasing.application_session",
+              "dev.openrental.leasing.tour_request",
+              "dev.openrental.leasing.inquiry"
+            ]
+          }
+        ],
+        "dev.openrental.leasing.household": [
+          {
+            "version": "2026-12-01",
+            "spec": "https://openrental.dev/spec/2026-12-01/leasing/extensions/household/",
+            "schema": "https://openrental.dev/schemas/2026-12-01/household.json",
+            "extends": "dev.openrental.leasing.application_session"
+          }
+        ],
+        "dev.openrental.leasing.financials": [
+          {
+            "version": "2026-12-01",
+            "spec": "https://openrental.dev/spec/2026-12-01/leasing/extensions/financials/",
+            "schema": "https://openrental.dev/schemas/2026-12-01/financials.json",
+            "extends": "dev.openrental.leasing.application_session"
+          }
+        ],
+        "dev.openrental.leasing.employment": [
+          {
+            "version": "2026-12-01",
+            "spec": "https://openrental.dev/spec/2026-12-01/leasing/extensions/employment/",
+            "schema": "https://openrental.dev/schemas/2026-12-01/employment.json",
+            "extends": "dev.openrental.leasing.application_session"
+          }
+        ],
+        "dev.openrental.leasing.rental_history": [
+          {
+            "version": "2026-12-01",
+            "spec": "https://openrental.dev/spec/2026-12-01/leasing/extensions/rental-history/",
+            "schema": "https://openrental.dev/schemas/2026-12-01/rental_history.json",
+            "extends": "dev.openrental.leasing.application_session"
+          }
+        ],
+        "dev.openrental.leasing.vehicles": [
+          {
+            "version": "2026-12-01",
+            "spec": "https://openrental.dev/spec/2026-12-01/leasing/extensions/vehicles/",
+            "schema": "https://openrental.dev/schemas/2026-12-01/vehicles.json",
+            "extends": "dev.openrental.leasing.application_session"
+          }
+        ],
+        "dev.openrental.leasing.conversation": [
+          {
+            "version": "2026-12-01",
+            "spec": "https://openrental.dev/spec/2026-12-01/leasing/extensions/conversation/",
+            "schema": "https://openrental.dev/schemas/2026-12-01/conversation.json",
+            "extends": [
+              "dev.openrental.leasing.inquiry",
+              "dev.openrental.leasing.tour_request",
+              "dev.openrental.leasing.application"
+            ]
+          }
+        ],
+        "com.example.leasing.renter_profile": [
+          {
+            "version": "2026-12-01",
+            "spec": "https://example.com/openrental/2026-12-01/renter_profile",
+            "schema": "https://example.com/openrental/2026-12-01/renter_profile.json",
+            "extends": [
+              "dev.openrental.leasing.application_session",
+              "dev.openrental.leasing.tour_request",
+              "dev.openrental.leasing.inquiry"
+            ]
+          }
+        ]
+      },
+      "payment_handlers": {}
+    },
+    "keys": [
+      {
+        "kty": "EC",
+        "crv": "P-256",
+        "kid": "example-2026-11",
+        "x": "V9XegpoYK7LK4IEdmsw6W9nqx9Ncyttl6kuZzjoDF85",
+        "y": "fgvmGnqH6ZLikYn3uIrBKonfbVSIrroKKSpD7jpQfSo",
+        "use": "sig",
+        "alg": "ES256"
+      }
+    ]
+  }
+}
